@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>استوديو تجميعة الحاسوب وفحص عنق الزجاجة | PC Build & Bottleneck Studio — المبرمج مرتضى</title>
+<meta name="description" content="تجميعة حاسوب حقيقية: توافق، عنق زجاجة، FPS تقديري، طاقة وكلفة محسوبة من مدخلاتك. Real PC build compatibility, bottleneck, power and cost studio by Programmer Mortada.">
+<style>
+:root{--bg:#060a18;--bg2:#0c1230;--card:rgba(255,255,255,.055);--card2:rgba(255,255,255,.095);--line:rgba(255,255,255,.14);--txt:#eef2ff;--mut:#a5b4dc;--acc:#38e1c6;--acc2:#7c6cff;--acc3:#ff5d8f;--warn:#ffb84d;--bad:#ff6b6b;--ok:#3ddc97;--r:18px;--sh:0 18px 44px rgba(0,0,0,.45)}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{font-family:"Segoe UI",Tahoma,system-ui,-apple-system,sans-serif;background:radial-gradient(1100px 600px at 85% -10%,#26327e 0%,transparent 55%),radial-gradient(900px 560px at 0% 110%,#0b3b4a 0%,transparent 55%),linear-gradient(160deg,var(--bg),var(--bg2));color:var(--txt);min-height:100vh;overflow-x:hidden}
+.wrap{max-width:1240px;margin:0 auto;padding:18px 16px 120px}
+header{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;padding:12px 4px}
+.brand{display:flex;gap:14px;align-items:center;min-width:0}
+.logo{width:62px;height:62px;flex:0 0 auto;border-radius:18px;background:linear-gradient(145deg,rgba(56,225,198,.22),rgba(124,108,255,.3));border:1px solid var(--line);display:grid;place-items:center;box-shadow:var(--sh);animation:float 5s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.logo svg{width:44px;height:44px}.logo .pin{stroke-dasharray:30;stroke-dashoffset:30;animation:draw 2.4s ease forwards infinite alternate}
+@keyframes draw{to{stroke-dashoffset:0}}
+h1{font-size:clamp(21px,4.4vw,34px);line-height:1.3;background:linear-gradient(90deg,#fff,var(--acc) 55%,var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--mut);font-size:14px;margin-top:3px;max-width:680px;line-height:1.7}
+.hbtns{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.credit{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:13px;font-weight:700}.credit b{color:var(--acc)}
+button{font-family:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card2);color:var(--txt);border-radius:12px;padding:10px 15px;font-size:14px;font-weight:600;transition:transform .18s,background .18s,box-shadow .18s}
+button:hover{transform:translateY(-2px);background:rgba(255,255,255,.16);box-shadow:0 10px 24px rgba(0,0,0,.35)}button:active{transform:scale(.97)}
+button.primary{background:linear-gradient(120deg,var(--acc),var(--acc2));color:#06121f;border:none}
+button.small{padding:7px 11px;font-size:12.5px;border-radius:10px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.tabs button{border-radius:999px;display:flex;gap:7px;align-items:center}
+.tabs button.on{background:linear-gradient(120deg,var(--acc),var(--acc2));color:#06121f;border:none}
+.tabs svg{width:17px;height:17px;transition:transform .3s}.tabs button:hover svg{transform:rotate(-8deg) scale(1.15)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;box-shadow:var(--sh);backdrop-filter:blur(10px);margin-bottom:18px;animation:rise .55s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.panel h2{font-size:19px;margin-bottom:6px;display:flex;gap:9px;align-items:center}
+.panel h2 svg{width:22px;height:22px;color:var(--acc)}
+.hint{color:var(--mut);font-size:13px;line-height:1.8;margin-bottom:14px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(140px,100%),1fr));gap:12px}
+.kpi{background:linear-gradient(150deg,rgba(255,255,255,.09),rgba(255,255,255,.03));border:1px solid var(--line);border-radius:16px;padding:15px;position:relative;overflow:hidden;transition:transform .2s}
+.kpi:hover{transform:translateY(-3px)}.kpi::after{content:"";position:absolute;inset-inline-start:0;top:0;bottom:0;width:4px;background:linear-gradient(var(--acc),var(--acc2))}
+.kpi.bad::after{background:var(--bad)}.kpi.warn::after{background:var(--warn)}
+.kpi .lb{color:var(--mut);font-size:12px;font-weight:700;display:flex;gap:6px;align-items:center}.kpi .lb svg{width:15px;height:15px;color:var(--acc)}
+.kpi .vl{font-size:26px;font-weight:800;margin:6px 0 2px;font-variant-numeric:tabular-nums}
+.kpi .dt{color:var(--mut);font-size:12px;line-height:1.6}
+.verdict{margin-top:14px;border-radius:14px;padding:14px 16px;font-weight:700;line-height:1.8;border:1px solid var(--line);background:rgba(61,220,151,.1)}
+.verdict.warn{background:rgba(255,184,77,.12)}.verdict.bad{background:rgba(255,107,107,.13)}
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:14px;margin-top:16px}
+.chart{background:rgba(0,0,0,.22);border:1px solid var(--line);border-radius:16px;padding:14px}
+.chart h3{font-size:14px;margin-bottom:10px;color:var(--mut)}canvas{width:100%;height:190px;display:block}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:14px}
+.field{background:rgba(0,0,0,.18);border:1px solid var(--line);border-radius:16px;padding:14px;transition:border-color .2s,transform .2s}
+.field:focus-within{border-color:var(--acc);transform:translateY(-2px)}
+.field label{display:flex;gap:8px;align-items:center;font-weight:800;font-size:14px;margin-bottom:9px}
+.field label svg{width:19px;height:19px;color:var(--acc);transition:transform .35s}.field:hover label svg{transform:rotate(-10deg) scale(1.12)}
+.field .spec{color:var(--mut);font-size:12px;line-height:1.7;margin-top:8px;min-height:20px}
+select,input{width:100%;min-height:44px;font-family:inherit;background:#121a3d;color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:10px;font-size:14px;outline:none}
+select:focus,input:focus{border-color:var(--acc);box-shadow:0 0 0 3px rgba(56,225,198,.18)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:9px}.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px}
+.mini{font-size:11.5px;color:var(--mut);display:block;margin:7px 0 4px;font-weight:700}
+.price{margin-top:9px}
+.presets{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:16px}.presets button{display:inline-flex;gap:7px;align-items:center;min-height:44px}.presets svg{width:17px;height:17px;flex:0 0 auto;transition:transform .3s}
+button{min-height:44px}button.small{min-height:44px}.chips button{min-height:44px}
+button:focus-visible,select:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.tabs button:focus-visible svg,.tabs button:active svg,.presets button:hover svg,.presets button:focus-visible svg,.presets button:active svg{transform:rotate(-8deg) scale(1.15)}
+.field:focus-within label svg,.field:focus-within .flabel svg{transform:rotate(-10deg) scale(1.12)}
+input.invalid{border-color:var(--bad)!important;box-shadow:0 0 0 3px rgba(255,107,107,.25)!important}
+.flabel{display:flex;gap:8px;align-items:center;font-weight:800;font-size:14px;margin-bottom:9px}.flabel svg{width:19px;height:19px;color:var(--acc);transition:transform .35s}
+.checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr));gap:11px}
+.chk{display:flex;gap:11px;align-items:flex-start;border:1px solid var(--line);border-radius:14px;padding:13px;background:rgba(0,0,0,.18);animation:rise .4s ease both}
+.chk .ic{width:30px;height:30px;flex:0 0 auto;border-radius:50%;display:grid;place-items:center;font-weight:900}
+.chk.ok .ic{background:rgba(61,220,151,.18);color:var(--ok)}.chk.warn .ic{background:rgba(255,184,77,.18);color:var(--warn)}.chk.err .ic{background:rgba(255,107,107,.18);color:var(--bad)}
+.chk b{font-size:14px}.chk p{color:var(--mut);font-size:12.5px;line-height:1.7;margin-top:2px}
+table{width:100%;border-collapse:collapse;font-size:13.5px}caption{text-align:start;font-weight:800;padding:8px 10px;color:var(--mut)}#cmpTable{min-width:760px}#specTable{min-width:520px}th,td{padding:10px;border-bottom:1px solid var(--line);text-align:start}th{color:var(--mut)}
+.tblwrap{overflow-x:auto}
+#log{list-style:none;max-height:220px;overflow:auto;font-size:13px}
+#log li{padding:8px 4px;border-bottom:1px dashed var(--line);color:var(--mut);line-height:1.7}#log b{color:var(--acc);font-variant-numeric:tabular-nums}
+.formula{background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-family:ui-monospace,Consolas,monospace;font-size:13px;line-height:2;direction:ltr;text-align:left;overflow-x:auto;white-space:pre-wrap}
+.saved{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:12px}
+.saved .card{border:1px solid var(--line);border-radius:14px;padding:14px;background:rgba(0,0,0,.18)}
+.saved .card p{color:var(--mut);font-size:12.5px;line-height:1.8;margin:6px 0 10px}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+.msg{font-size:13px;color:var(--warn);min-height:20px;margin-top:10px;line-height:1.7}
+footer{text-align:center;color:var(--mut);font-size:13px;padding:10px;line-height:2}
+.hidden{display:none!important}
+/* Sabouna */
+#sabBtn{position:fixed;bottom:22px;inset-inline-end:22px;width:64px;height:64px;border-radius:50%;border:none;padding:0;background:radial-gradient(circle at 32% 28%,#ff8a8a,#e62117 55%,#a30d06);box-shadow:0 14px 34px rgba(230,33,23,.5);z-index:60;animation:bob 3.4s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+#sabBtn{transition:transform .15s}#sabBtn:active{animation:none;transform:scale(.9)}
+.eye{position:absolute;top:22px;width:13px;height:17px;background:#fff;border-radius:50%;overflow:hidden}
+.eye.l{inset-inline-start:15px}.eye.r{inset-inline-end:15px}
+.pupil{position:absolute;width:6.5px;height:6.5px;background:#1a1a2e;border-radius:50%;left:3.2px;top:5px;transition:transform .08s linear}
+#sabPanel{position:fixed;bottom:calc(98px + env(safe-area-inset-bottom,0px));inset-inline-end:22px;width:min(390px,calc(100vw - 32px));max-height:min(620px,calc(100dvh - 130px - env(safe-area-inset-bottom,0px)));display:flex;flex-direction:column;background:rgba(13,18,44,.97);border:1px solid var(--line);border-radius:20px;box-shadow:0 26px 60px rgba(0,0,0,.6);z-index:61;opacity:0;visibility:hidden;transform:translateY(18px) scale(.96);pointer-events:none;transition:opacity .28s,transform .28s,visibility .28s;overflow:hidden}
+#sabPanel.open{opacity:1;visibility:visible;transform:none;pointer-events:auto}
+.sabHead{display:flex;align-items:center;gap:11px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.sabBall{width:38px;height:38px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#ff8a8a,#e62117 55%,#a30d06);position:relative;flex:0 0 auto}
+.sabBall .eye{top:12px;width:8px;height:11px}.sabBall .eye.l{inset-inline-start:8px}.sabBall .eye.r{inset-inline-end:8px}
+.sabBall .pupil{width:4px;height:4px;left:2px;top:3.4px}
+#sabMsgs{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:9px;min-height:180px}
+.bub{max-width:88%;padding:10px 13px;border-radius:15px;font-size:13.5px;line-height:1.85;white-space:pre-wrap;animation:rise .3s ease both}
+.bub.me{align-self:flex-end;background:linear-gradient(120deg,var(--acc),var(--acc2));color:#06121f;font-weight:600}
+.bub.ai{align-self:flex-start;background:var(--card2);border:1px solid var(--line)}
+.bub.think{color:var(--mut)}.bub.think::after{content:"…";animation:dots 1s steps(3) infinite}
+@keyframes dots{0%{opacity:.2}50%{opacity:1}}
+.chips{display:flex;gap:7px;flex-wrap:wrap;padding:0 14px 10px}
+.chips button{font-size:12px;padding:7px 11px;border-radius:999px}
+.sabIn{display:flex;gap:8px;padding:12px;padding-bottom:calc(12px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);flex:0 0 auto}
+.sabIn input{flex:1}
+@media(max-width:640px){.row3{grid-template-columns:1fr 1fr}.kpi .vl{font-size:22px}.wrap{padding:12px 10px 110px}.panel{padding:15px}select,input{font-size:16px}.kpis{grid-template-columns:repeat(auto-fit,minmax(min(140px,100%),1fr))}}
+@media(max-height:500px) and (orientation:landscape){#sabPanel{bottom:calc(10px + env(safe-area-inset-bottom,0px));max-height:calc(100dvh - 20px)}#sabMsgs{min-height:60px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media print{@page{margin:14mm}
+#sabBtn,#sabPanel,.tabs,.hbtns,.actions,.presets,.chips{display:none!important}
+body{background:#fff!important;color:#111}.wrap{padding:0;max-width:none}
+.panel{display:block!important;box-shadow:none;border:1px solid #bbb;background:#fff!important;backdrop-filter:none;break-inside:avoid;page-break-inside:avoid;margin-bottom:12px}
+.kpi,.field,.chk,.chart,.saved .card{box-shadow:none;border-color:#bbb;background:#fff!important;break-inside:avoid}
+.sub,.hint,.kpi .dt,.kpi .lb,.chk p,.field .spec,.mini,footer{color:#333!important}
+h1{color:#111;-webkit-text-fill-color:#111}.credit{background:#fff;color:#111}
+select,input{background:#fff!important;color:#111!important;border-color:#999}
+.chart h3,caption,.saved .card p,.msg,.sub,.hint,footer{color:#333!important}
+.chk .ic{color:#111!important}
+.verdict{background:#f2f2f2!important;color:#111;border-color:#999}
+th,td{border-bottom:1px solid #ccc;color:#111}th{color:#333}
+.formula{background:#f7f7f7!important;color:#111;border-color:#bbb}
+#log li{color:#333;border-bottom-color:#ccc}.bub{border-color:#bbb}}
+</style></head>
+<body><div class="wrap">
+<header>
+<div class="brand"><div class="logo" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="#38e1c6" stroke-width="2.4"><rect x="13" y="13" width="22" height="22" rx="4"/><rect x="20" y="20" width="8" height="8" rx="2" stroke="#7c6cff"/><path class="pin" d="M18 13V6M24 13V6M30 13V6M18 42v-7M24 42v-7M30 42v-7M13 18H6M13 24H6M13 30H6M42 18h-7M42 24h-7M42 30h-7"/></svg></div>
+<div><h1 data-i18n="title"></h1><p class="sub" data-i18n="subtitle"></p></div></div>
+<div class="hbtns"><span class="credit"><b data-i18n="credit"></b></span>
+<button id="langBtn" type="button">English</button>
+<button id="printBtn" type="button" data-i18n="print"></button></div>
+</header>
+
+<nav class="tabs" id="tabs" role="tablist" aria-label="Tabs">
+<button type="button" role="tab" id="tab-dash" aria-controls="sec-dash" aria-selected="true" tabindex="0" data-tab="dash" class="on"></button>
+<button type="button" role="tab" id="tab-build" aria-controls="sec-build" aria-selected="false" tabindex="-1" data-tab="build"></button>
+<button type="button" role="tab" id="tab-compat" aria-controls="sec-compat" aria-selected="false" tabindex="-1" data-tab="compat"></button>
+<button type="button" role="tab" id="tab-method" aria-controls="sec-method" aria-selected="false" tabindex="-1" data-tab="method"></button>
+<button type="button" role="tab" id="tab-saved" aria-controls="sec-saved" aria-selected="false" tabindex="-1" data-tab="saved"></button>
+</nav>
+
+<main>
+<section class="panel" role="tabpanel" aria-labelledby="tab-dash" id="sec-dash">
+<h2 id="dashH"></h2><p class="hint" data-i18n="dashHint"></p>
+<div class="kpis" id="kpis"></div>
+<div class="verdict" id="verdict" aria-live="polite"></div>
+<div class="charts">
+<div class="chart"><h3 data-i18n="chPower"></h3><canvas id="chPower" width="520" height="380" role="img" aria-label=""></canvas></div>
+<div class="chart"><h3 data-i18n="chScore"></h3><canvas id="chScore" width="520" height="380" role="img" aria-label=""></canvas></div>
+<div class="chart"><h3 data-i18n="chFps"></h3><canvas id="chFps" width="520" height="380" role="img" aria-label=""></canvas></div>
+</div>
+<h2 style="margin-top:20px" id="logH"></h2><ul id="log"></ul>
+</section>
+
+<section class="panel hidden" role="tabpanel" aria-labelledby="tab-build" id="sec-build">
+<h2 id="buildH"></h2><p class="hint" data-i18n="buildHint"></p>
+<div class="presets" id="presets"></div>
+<div class="grid" id="fields"></div>
+<div class="actions">
+<button type="button" class="primary" id="saveBtn" data-i18n="save"></button>
+<button type="button" id="exportBtn" data-i18n="export"></button>
+<button type="button" id="importBtn" data-i18n="import"></button>
+<input type="file" id="importFile" accept="application/json,.json" class="hidden" aria-label="Import JSON file">
+<button type="button" id="resetBtn" data-i18n="reset"></button>
+</div><p class="msg" id="buildMsg" aria-live="polite"></p>
+</section>
+
+<section class="panel hidden" role="tabpanel" aria-labelledby="tab-compat" id="sec-compat">
+<h2 id="compatH"></h2><p class="hint" data-i18n="compatHint"></p>
+<div class="checks" id="checks"></div>
+<h2 style="margin-top:22px" id="specH"></h2>
+<div class="tblwrap"><table id="specTable"></table></div>
+</section>
+
+<section class="panel hidden" role="tabpanel" aria-labelledby="tab-method" id="sec-method">
+<h2 id="methodH"></h2><p class="hint" data-i18n="methodHint"></p>
+<div class="formula" id="formulas"></div>
+<p class="hint" style="margin-top:14px" data-i18n="methodNote"></p>
+</section>
+
+<section class="panel hidden" role="tabpanel" aria-labelledby="tab-saved" id="sec-saved">
+<h2 id="savedH"></h2><p class="hint" data-i18n="savedHint"></p>
+<div class="saved" id="savedList"></div>
+<h2 style="margin-top:22px" id="cmpH"></h2>
+<div class="tblwrap"><table id="cmpTable"></table></div>
+</section>
+
+</main>
+<footer><span data-i18n="credit"></span> · <span data-i18n="foot"></span></footer>
+</div>
+
+<button id="sabBtn" type="button" aria-label="Sabouna AI" aria-expanded="false" aria-controls="sabPanel"><span class="eye l"><span class="pupil"></span></span><span class="eye r"><span class="pupil"></span></span></button>
+<div id="sabPanel" role="dialog" aria-label="Sabouna AI" inert>
+<div class="sabHead"><div class="sabBall"><span class="eye l"><span class="pupil"></span></span><span class="eye r"><span class="pupil"></span></span></div>
+<div style="flex:1"><b data-i18n="sabName"></b><div style="color:var(--mut);font-size:12px" data-i18n="sabSub"></div></div>
+<button type="button" class="small" id="sabClose" aria-label="Close">✕</button></div>
+<div id="sabMsgs" aria-live="polite" role="log"></div><div class="chips" id="sabChips"></div>
+<div class="sabIn"><label class="mini" for="sabInput" id="sabInputLabel" style="position:absolute;left:-9999px">Sabouna AI</label><input id="sabInput" type="text"><button type="button" class="primary" id="sabSend" data-i18n="send"></button></div>
+</div>
+<script>
+"use strict";
+/* ===== Component database: real published specs; scores are a declared relative index (100 = reference) ===== */
+const CPUS=[
+{id:"5600",name:"Ryzen 5 5600",socket:"AM4",cores:6,threads:12,base:3.5,boost:4.4,tdp:65,ppt:88,score:72,fpsCap:190},
+{id:"5800x3d",name:"Ryzen 7 5800X3D",socket:"AM4",cores:8,threads:16,base:3.4,boost:4.5,tdp:105,ppt:142,score:90,fpsCap:252},
+{id:"7600",name:"Ryzen 5 7600",socket:"AM5",cores:6,threads:12,base:3.8,boost:5.1,tdp:65,ppt:88,score:89,fpsCap:248},
+{id:"7700x",name:"Ryzen 7 7700X",socket:"AM5",cores:8,threads:16,base:4.5,boost:5.4,tdp:105,ppt:142,score:90,fpsCap:255},
+{id:"7800x3d",name:"Ryzen 7 7800X3D",socket:"AM5",cores:8,threads:16,base:4.2,boost:5.0,tdp:120,ppt:162,score:100,fpsCap:300},
+{id:"7950x",name:"Ryzen 9 7950X",socket:"AM5",cores:16,threads:32,base:4.5,boost:5.7,tdp:170,ppt:230,score:88,fpsCap:242},
+{id:"9800x3d",name:"Ryzen 7 9800X3D",socket:"AM5",cores:8,threads:16,base:4.7,boost:5.2,tdp:120,ppt:162,score:108,fpsCap:330},
+{id:"12400f",name:"Intel i5-12400F",socket:"LGA1700",cores:6,threads:12,base:2.5,boost:4.4,tdp:65,ppt:117,score:70,fpsCap:185},
+{id:"13600k",name:"Intel i5-13600K",socket:"LGA1700",cores:14,threads:20,base:3.5,boost:5.1,tdp:125,ppt:181,score:86,fpsCap:240},
+{id:"13700k",name:"Intel i7-13700K",socket:"LGA1700",cores:16,threads:24,base:3.4,boost:5.4,tdp:125,ppt:219,score:90,fpsCap:255},
+{id:"13900k",name:"Intel i9-13900K",socket:"LGA1700",cores:24,threads:32,base:3.0,boost:5.8,tdp:125,ppt:253,score:93,fpsCap:265},
+{id:"14600k",name:"Intel i5-14600K",socket:"LGA1700",cores:14,threads:20,base:3.5,boost:5.3,tdp:125,ppt:181,score:88,fpsCap:245},
+{id:"14700k",name:"Intel i7-14700K",socket:"LGA1700",cores:20,threads:28,base:3.4,boost:5.6,tdp:125,ppt:253,score:92,fpsCap:260},
+{id:"14900k",name:"Intel i9-14900K",socket:"LGA1700",cores:24,threads:32,base:3.2,boost:6.0,tdp:125,ppt:253,score:95,fpsCap:275}];
+const GPUS=[
+{id:"4060",name:"RTX 4060 8GB",vram:8,tgp:115,len:240,score:62,fps1440:68},
+{id:"4060ti8",name:"RTX 4060 Ti 8GB",vram:8,tgp:160,len:240,score:70,fps1440:76},
+{id:"4060ti16",name:"RTX 4060 Ti 16GB",vram:16,tgp:165,len:240,score:70,fps1440:76},
+{id:"4070",name:"RTX 4070 12GB",vram:12,tgp:200,len:244,score:100,fps1440:108},
+{id:"4070s",name:"RTX 4070 Super 12GB",vram:12,tgp:220,len:267,score:112,fps1440:122},
+{id:"4070tis",name:"RTX 4070 Ti Super 16GB",vram:16,tgp:285,len:305,score:130,fps1440:142},
+{id:"4080s",name:"RTX 4080 Super 16GB",vram:16,tgp:320,len:310,score:155,fps1440:170},
+{id:"4090",name:"RTX 4090 24GB",vram:24,tgp:450,len:336,score:195,fps1440:215},
+{id:"3060",name:"RTX 3060 12GB",vram:12,tgp:170,len:242,score:48,fps1440:54},
+{id:"3070",name:"RTX 3070 8GB",vram:8,tgp:220,len:242,score:68,fps1440:74},
+{id:"7600g",name:"RX 7600 8GB",vram:8,tgp:165,len:240,score:58,fps1440:64},
+{id:"7700xt",name:"RX 7700 XT 12GB",vram:12,tgp:245,len:267,score:82,fps1440:90},
+{id:"7800xt",name:"RX 7800 XT 16GB",vram:16,tgp:263,len:287,score:98,fps1440:106},
+{id:"7900xt",name:"RX 7900 XT 20GB",vram:20,tgp:315,len:276,score:128,fps1440:140},
+{id:"7900xtx",name:"RX 7900 XTX 24GB",vram:24,tgp:355,len:287,score:150,fps1440:164}];
+const BOARDS=[
+{id:"b550",name:"B550",socket:"AM4",ram:"DDR4",ff:"ATX",slots:4,m2gen:4},
+{id:"x570",name:"X570",socket:"AM4",ram:"DDR4",ff:"ATX",slots:4,m2gen:4},
+{id:"b650",name:"B650",socket:"AM5",ram:"DDR5",ff:"ATX",slots:4,m2gen:4},
+{id:"b650m",name:"B650M",socket:"AM5",ram:"DDR5",ff:"mATX",slots:4,m2gen:4},
+{id:"x670e",name:"X670E",socket:"AM5",ram:"DDR5",ff:"ATX",slots:4,m2gen:5},
+{id:"z790",name:"Z790",socket:"LGA1700",ram:"DDR5",ff:"ATX",slots:4,m2gen:4},
+{id:"b760",name:"B760 (DDR5)",socket:"LGA1700",ram:"DDR5",ff:"ATX",slots:4,m2gen:4},
+{id:"b760d4",name:"B760 DDR4",socket:"LGA1700",ram:"DDR4",ff:"ATX",slots:4,m2gen:4},
+{id:"h610",name:"H610",socket:"LGA1700",ram:"DDR4",ff:"mATX",slots:2,m2gen:3},
+{id:"x870",name:"X870",socket:"AM5",ram:"DDR5",ff:"ATX",slots:4,m2gen:5},
+{id:"b650i",name:"B650I (ITX)",socket:"AM5",ram:"DDR5",ff:"ITX",slots:2,m2gen:4},
+{id:"b550i",name:"B550I (ITX)",socket:"AM4",ram:"DDR4",ff:"ITX",slots:2,m2gen:4}];
+const CASES=[
+{id:"compact",name:{ar:"كيس مدمج mATX",en:"Compact mATX case"},gpuMax:280,coolerMax:150,ffs:["mATX","ITX"]},
+{id:"mid",name:{ar:"كيس متوسط ATX",en:"Mid-tower ATX"},gpuMax:340,coolerMax:165,ffs:["ATX","mATX","ITX"]},
+{id:"airflow",name:{ar:"كيس هوائي واسع",en:"Airflow mid-tower"},gpuMax:360,coolerMax:170,ffs:["ATX","mATX","ITX"]},
+{id:"full",name:{ar:"كيس كامل Full Tower",en:"Full tower"},gpuMax:420,coolerMax:190,ffs:["E-ATX","ATX","mATX","ITX"]},
+{id:"sff",name:{ar:"كيس صغير SFF/ITX",en:"SFF / ITX case"},gpuMax:240,coolerMax:70,ffs:["ITX"]},
+{id:"cube",name:{ar:"كيس مكعب mATX",en:"Cube mATX case"},gpuMax:320,coolerMax:160,ffs:["mATX","ITX"]}];
+const COOLERS=[
+{id:"stock",name:{ar:"مبرد مدمج/أساسي",en:"Stock / basic cooler"},tdpCap:95,h:70},
+{id:"tower120",name:{ar:"برجي 120مم أحادي",en:"Single-tower 120mm"},tdpCap:180,h:155},
+{id:"dual",name:{ar:"برجي مزدوج 120مم",en:"Dual-tower 120mm"},tdpCap:260,h:160},
+{id:"aio240",name:{ar:"مائي AIO 240مم",en:"Liquid AIO 240mm"},tdpCap:280,h:55},
+{id:"aio360",name:{ar:"مائي AIO 360مم",en:"Liquid AIO 360mm"},tdpCap:350,h:55},
+{id:"lowp",name:{ar:"منخفض الارتفاع SFF",en:"Low-profile SFF"},tdpCap:120,h:47}];
+const NVMES=[
+{id:"g3-1",name:"NVMe Gen3 1TB",gen:3,cap:1000,read:3500},
+{id:"g4-1",name:"NVMe Gen4 1TB",gen:4,cap:1000,read:7000},
+{id:"g4-2",name:"NVMe Gen4 2TB",gen:4,cap:2000,read:7300},
+{id:"g4-4",name:"NVMe Gen4 4TB",gen:4,cap:4000,read:7400},
+{id:"g5-2",name:"NVMe Gen5 2TB",gen:5,cap:2000,read:12000},
+{id:"g5-4",name:"NVMe Gen5 4TB",gen:5,cap:4000,read:14000}];
+const RES={ "1080":{w:1920,h:1080,f:0.80,label:"1920×1080"},"1440":{w:2560,h:1440,f:0.62,label:"2560×1440"},
+"4k":{w:3840,h:2160,f:0.42,label:"3840×2160"},"uw":{w:3440,h:1440,f:0.55,label:"3440×1440 UW"}};
+const QUAL={low:1.55,med:1.28,high:1.0,ultra:0.74};
+const QCPU={low:1.15,med:1.05,high:1.0,ultra:0.90}; /* quality effect on CPU demand */
+const EFF={bronze:0.85,gold:0.90,platinum:0.92,titanium:0.94};
+const byId=(a,id)=>a.find(x=>x.id===id)||a[0];
+const clamp=(v,lo,hi)=>{v=parseFloat(v);if(Number.isNaN(v))v=lo;if(v===Infinity)return hi;if(v===-Infinity)return lo;return Math.min(hi,Math.max(lo,v));};
+const escHtml=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+/* ===== Pure calculations (declared methodology) ===== */
+function calc(s){
+ const cpu=byId(CPUS,s.cpu),gpu=byId(GPUS,s.gpu),bd=byId(BOARDS,s.board),cs=byId(CASES,s.case),
+ cl=byId(COOLERS,s.cooler),nv=byId(NVMES,s.nvme),res=RES[s.res]||RES["1440"];
+ const sticks=Math.round(clamp(s.ramSticks,1,8)),channels=Math.min(sticks,2);
+ const mts=clamp(s.ramMts,800,9000),cas=clamp(s.ramCl,5,80);
+ const ramBW=mts*8*channels/1000, casNs=cas*2000/mts;
+ const fans=Math.round(clamp(s.fans,0,20));
+ const parts={cpu:cpu.ppt,gpu:gpu.tgp,board:50,ram:3*sticks,nvme:8,fans:3*fans,misc:15};
+ const load=Object.values(parts).reduce((a,b)=>a+b,0);
+ const psuW=clamp(s.psuW,0,3000),recPsu=Math.ceil(load*1.4/50)*50;
+ const eff=EFF[s.psuEff]||0.90, wall=load/eff;
+ const hours=clamp(s.hours,0,24),kwh=clamp(s.kwh,0,100000);
+ const elecYear=wall/1000*hours*365*kwh;
+ const requiredCpu=gpu.score*res.f*(QCPU[s.quality]??1);
+ let bn=0,bnSide="balanced";
+ const gpuCeil=cpu.score*(1/res.f)*0.72; /* declared inverse factor: GPU far below CPU capability */
+ if(cpu.score<requiredCpu){bn=(requiredCpu-cpu.score)/requiredCpu*100;bnSide="cpu";}
+ else if(gpu.score<gpuCeil){bn=(gpuCeil-gpu.score)/gpuCeil*100;bnSide="gpu";}
+ if(bn<5)bnSide="balanced"; /* under 5% counts as balanced */
+ const balance=Math.max(0,100-bn);
+ const px=res.w*res.h,px1440=2560*1440,q=QUAL[s.quality]||1;
+ const cpuCap=cpu.fpsCap*(s.quality==="low"?1.15:s.quality==="med"?1.05:1);
+ const fpsFor=r=>{const p=r.w*r.h;let f=gpu.fps1440*Math.pow(px1440/p,0.85)*q;return Math.min(f,cpuCap);};
+ const fps=fpsFor(res);
+ const hz=clamp(s.hz,30,540),diag=clamp(s.diag,10,65);
+ const ppi=Math.sqrt(res.w*res.w+res.h*res.h)/diag;
+ const frameMs=fps>0?1000/fps:0, hzUse=hz>0?Math.min(100,fps/hz*100):0;
+ const vidGbps=px*hz*24*1.2/1e9;
+ const priceKeys=["pCpu","pGpu","pBoard","pRam","pCase","pCooler","pNvme","pPsu","pMonitor"];
+ const total=priceKeys.reduce((a,k)=>a+clamp(s[k],0,1e9),0);
+ const budget=clamp(s.budget,0,1e9);
+ return{cpu,gpu,bd,cs,cl,nv,res,sticks,channels,mts,cas,ramBW,casNs,fans,parts,load,psuW,recPsu,eff,wall,
+  psuEntered:psuW>=100,headroom:psuW>=100?(psuW-load)/psuW*100:null,psuLoad:psuW>=100?load/psuW*100:null,elecYear,kwh,hours,requiredCpu,gpuCeil,cpuCap,bn,bnSide,balance,
+  fps,fpsLo:fps*0.85,fpsHi:Math.min(fps*1.15,cpuCap*1.15),fpsByRes:{"1080":fpsFor(RES["1080"]),"1440":fpsFor(RES["1440"]),"uw":fpsFor(RES["uw"]),"4k":fpsFor(RES["4k"])},
+  hz,diag,ppi,frameMs,hzUse,vidGbps,total,budget,remain:budget-total,
+  costPerFps:total>0&&fps>0?total/fps:0};}
+function checks(s,r){const L=lang;const t=(ar,en)=>L==="ar"?ar:en;const out=[];
+ const add=(st,ar,en,da,de)=>out.push({st,title:t(ar,en),desc:t(da,de)});
+ add(r.cpu.socket===r.bd.socket?"ok":"err","مقبس المعالج واللوحة","CPU / board socket",
+  r.cpu.socket+" ↔ "+r.bd.socket+(r.cpu.socket===r.bd.socket?" — متوافق":" — غير متوافق! المعالج لن يركب."),
+  r.cpu.socket+" ↔ "+r.bd.socket+(r.cpu.socket===r.bd.socket?" — compatible":" — INCOMPATIBLE! The CPU will not fit."));
+ add(s.ramType===r.bd.ram?"ok":"err","نوع الرام واللوحة","RAM type vs board",
+  s.ramType+" ↔ "+r.bd.ram+(s.ramType===r.bd.ram?" — متوافق":" — اللوحة لا تقبل هذا النوع."),
+  s.ramType+" ↔ "+r.bd.ram+(s.ramType===r.bd.ram?" — compatible":" — board does not accept this type."));
+ add(r.sticks<=r.bd.slots?"ok":"err","عدد قطع الرام","RAM sticks vs slots",
+  r.sticks+" قطعة / "+r.bd.slots+" فتحة",r.sticks+" sticks / "+r.bd.slots+" slots");
+ add(r.sticks===1||r.sticks%2===1?"warn":"ok","قنوات الرام","RAM channels",
+  r.sticks===1?"قطعة واحدة = قناة واحدة، عرض النطاق ينخفض للنصف تقريباً.":
+   r.sticks%2===1?r.sticks+" قطع = وضع Flex Mode: جزء بعرض نطاق مزدوج وجزء مفرد — ليست عرض نطاق كاملاً لكل السعة.":
+   "قناتان — عرض نطاق كامل.",
+  r.sticks===1?"Single stick = single channel, roughly half the bandwidth.":
+   r.sticks%2===1?r.sticks+" sticks = Flex Mode: part dual-channel, part single — not full bandwidth for all capacity.":
+   "Dual channel — full bandwidth.");
+ add(r.gpu.len<=r.cs.gpuMax?"ok":"err","طول بطاقة الرسوم والكيس","GPU length vs case",
+  r.gpu.len+"مم (تقريبي للمرجعية) / خلوص "+r.cs.gpuMax+"مم",r.gpu.len+"mm (approx. reference) / "+r.cs.gpuMax+"mm clearance");
+ add(r.cl.h<=r.cs.coolerMax?"ok":"err","ارتفاع المبرد والكيس","Cooler height vs case",
+  r.cl.h+"مم / خلوص "+r.cs.coolerMax+"مم",r.cl.h+"mm / "+r.cs.coolerMax+"mm clearance");
+ add(r.cl.tdpCap>=r.cpu.ppt?"ok":"warn","قدرة المبرد","Cooler capacity",
+  "قدرة "+r.cl.tdpCap+"W مقابل حد طاقة المعالج PPT/PL2 "+r.cpu.ppt+"W (TDP "+r.cpu.tdp+"W)"+(r.cl.tdpCap>=r.cpu.ppt?"":" — قد يختنق حرارياً تحت الحمل."),
+  r.cl.tdpCap+"W capacity vs "+r.cpu.ppt+"W CPU PPT/PL2 limit (TDP "+r.cpu.tdp+"W)"+(r.cl.tdpCap>=r.cpu.ppt?"":" — may thermally throttle under load."));
+ add(r.cs.ffs.includes(r.bd.ff)?"ok":"err","حجم اللوحة والكيس","Board form factor vs case",
+  r.bd.ff+" في كيس يدعم: "+r.cs.ffs.join("، "),r.bd.ff+" in a case supporting: "+r.cs.ffs.join(", "));
+ if(!r.psuEntered)add("warn","واط مزوّد الطاقة","PSU wattage","لم تُدخل واط PSU بعد (أقل من 100W يُعامل غير مُدخل) — الموصى به "+r.recPsu+"W.","No PSU wattage entered yet (under 100W counts as not entered) — recommended "+r.recPsu+"W.");
+ else if(r.psuW<r.load)add("err","واط مزوّد الطاقة","PSU wattage",
+  r.psuW+"W أقل من الحمل التقديري "+Math.round(r.load)+"W — خطر إطفاء.",""+r.psuW+"W is below the estimated "+Math.round(r.load)+"W load — shutdown risk.");
+ else if(r.psuW<r.recPsu)add("warn","واط مزوّد الطاقة","PSU wattage",
+  r.psuW+"W يكفي الحمل لكنه دون الموصى به "+r.recPsu+"W (هامش 40%).",r.psuW+"W covers the load but is below the recommended "+r.recPsu+"W (40% headroom).");
+ else add("ok","واط مزوّد الطاقة","PSU wattage",r.psuW+"W ≥ الموصى به "+r.recPsu+"W.",r.psuW+"W ≥ recommended "+r.recPsu+"W.");
+ add(r.nv.gen<=r.bd.m2gen?"ok":"warn","جيل NVMe واللوحة","NVMe generation vs board",
+  "Gen"+r.nv.gen+" على لوحة M.2 Gen"+r.bd.m2gen+(r.nv.gen<=r.bd.m2gen?" — سرعة كاملة":" — سيعمل بسرعة الجيل الأقل."),
+  "Gen"+r.nv.gen+" on a Gen"+r.bd.m2gen+" M.2 board"+(r.nv.gen<=r.bd.m2gen?" — full speed":" — will run at the lower generation's speed."));
+ const vramWarn=(s.res==="4k"&&r.gpu.vram<12)||((s.res==="1440"||s.res==="uw")&&r.gpu.vram<=8);
+ add(vramWarn?"warn":"ok","ذاكرة الرسوم VRAM","VRAM vs resolution",
+  r.gpu.vram+"GB عند "+r.res.label+(vramWarn?(s.res==="4k"?" — أقل من 12GB قد يضيق في ألعاب AAA على 4K.":" — 8GB أو أقل قد يضيق في ألعاب AAA على هذه الدقة."):" — كافية عادة لهذه الدقة."),
+  r.gpu.vram+"GB at "+r.res.label+(vramWarn?(s.res==="4k"?" — under 12GB may be tight in AAA games at 4K.":" — 8GB or less may be tight in AAA games at this resolution."):" — generally enough for this resolution."));
+ add(r.fps>=r.hz*0.85?"ok":"warn","هرتز الشاشة مقابل FPS","Monitor Hz vs estimated FPS",
+  "تقدير "+Math.round(r.fps)+" FPS على شاشة "+r.hz+"Hz — استغلال "+Math.round(r.hzUse)+"٪.",
+  "Estimated "+Math.round(r.fps)+" FPS on a "+r.hz+"Hz monitor — "+Math.round(r.hzUse)+"% utilisation.");
+ const biosRisk=(r.cpu.id==="9800x3d"&&["b650","b650m","b650i","x670e"].includes(r.bd.id))||
+  (r.cpu.id==="5800x3d"&&["b550","b550i"].includes(r.bd.id))||
+  (["14600k","14700k","14900k"].includes(r.cpu.id)&&r.bd.socket==="LGA1700");
+ add(biosRisk?"warn":"ok","توافق BIOS","BIOS compatibility",
+  biosRisk?"قد يحتاج المعالج "+r.cpu.name+" تحديث BIOS على لوحة "+r.bd.name+" قبل أن يعمل — تحقق من إصدار BIOS لدى البائع.":"لا حاجة معروفة لتحديث BIOS لهذا المزيج (تحقق دائماً من صفحة اللوحة).",
+  biosRisk?"The "+r.cpu.name+" may need a BIOS update on the "+r.bd.name+" before it boots — check the board's BIOS version with the seller.":"No known BIOS update needed for this combination (always verify on the board page).");
+ return out;}
+
+/* ===== i18n ===== */
+let lang="ar";
+const T={
+ar:{title:"استوديو تجميعة الحاسوب وفحص عنق الزجاجة",subtitle:"ابنِ تجميعتك قطعة قطعة: توافق حقيقي، عنق زجاجة، FPS تقديري، طاقة وكلفة — كلها محسوبة من مدخلاتك، بلا أسعار مخترعة.",credit:"المبرمج مرتضى / Programmer Mortada",print:"طباعة التقرير",
+tabs:["لوحة التحكم","البناء","التوافق","المنهجية","المحفوظة"],
+dashH:"لوحة التحكم",dashHint:"مؤشرات حية محسوبة من تجميعتك الحالية. FPS وعنق الزجاجة تقدير إرشادي (±15٪) لا قياس مختبري — المنهجية معلنة في تبويب المنهجية.",
+chPower:"تفكيك الحمل الكهربائي (W)",chScore:"مؤشر المعالج مقابل البطاقة (100 = مرجع)",chFps:"FPS تقديري عبر الدقات",
+buildH:"بناء التجميعة",buildHint:"اختر القطع وأدخل أسعارك بنفسك (فارغة افتراضياً — لا أسعار مخترعة). كل تغيير يحدّث لوحة التحكم والتوافق فوراً ويسجَّل في سجل الأحداث.",
+compatH:"فحص التوافق",compatHint:"فحوصات حقيقية على مواصفات القطع المختارة: مقبس، رام، خلوص كيس، مبرد، طاقة، NVMe وشاشة.",specH:"مواصفات التجميعة الحالية",
+methodH:"المنهجية والصيغ",methodHint:"كل رقم في هذا المشروع محسوب بالصيغ التالية من مدخلاتك ومواصفات القطع المنشورة. مؤشرات الأداء النسبية منهجية معلنة: 100 = Ryzen 7 7800X3D للمعالج وRTX 4070 للبطاقة تقريباً.",
+methodNote:"تنبيه صادق: FPS وعنق الزجاجة تقدير إرشادي بنطاق ±15٪ يعتمد على اللعبة والإعدادات والتعريفات؛ أطوال البطاقات تقريبية للمرجعية وتختلف بين الشركات المصنّعة — تحقق من صفحة منتجك قبل الشراء. كفاءات PSU نموذجية تقريبية عند حمل متوسط.",
+savedH:"التجميعات المحفوظة والمقارنة",savedHint:"تُحفظ في متصفحك (localStorage) فقط. قارن بينها في الجدول أسفلها.",cmpH:"جدول المقارنة",
+save:"حفظ التجميعة",export:"تصدير JSON",import:"استيراد JSON",reset:"إعادة تعيين",
+foot:"مشروع حقيقي يعمل بالكامل في متصفحك — بياناتك لا تغادر جهازك (عدا سؤال عام ترسله بنفسك لصابونة).",
+sabName:"صابونة AI",sabSub:"اسألني عن تجميعتك أو المشروع",send:"إرسال",sabPh:"اكتب سؤالك…",
+kBalance:"درجة التوازن",kFps:"FPS تقديري",kLoad:"الحمل الكهربائي",kPsu:"هامش PSU",kErr:"التوافق",kRam:"عرض نطاق الرام",kCost:"مجموع الكلفة",kVerdict:"الحكم",
+est:"تقدير ±15٪",warnN:"تحذير",errN:"خطأ",okAll:"كل الفحوصات ناجحة",
+presets:["اقتصادية","متوسطة","عالية","محطة عمل"],logH:"سجل الأحداث",
+price:"السعر (أدخله بنفسك)",loadBtn:"تحميل",delBtn:"حذف",emptySaved:"لا تجميعات محفوظة بعد — ابنِ تجميعة واضغط «حفظ التجميعة».",
+savedMsg:"حُفظت التجميعة في متصفحك.",importOk:"استُوردت التجميعة بنجاح.",importBad:"ملف غير صالح — لم يتغير شيء.",resetMsg:"أُعيد تعيين التجميعة للافتراضية.",capMsg:"بلغت سقف 24 تجميعة محفوظة — احذف واحدة أولاً، لم يُحذف شيء تلقائياً.",saveFail:"تعذّر الحفظ في المتصفح (مساحة ممتلئة أو وضع خاص) — لم تُحفظ التجميعة.",delFail:"تعذّر الحذف من تخزين المتصفح — التجميعة ما تزال موجودة.",importBig:"الملف كبير جداً (الحد 256KB) — لم يتغير شيء.",enterKwh:"أدخل سعر kWh لحساب كلفة الكهرباء",overBudget:"تجاوزت الميزانية",remaining:"المتبقي",closeLbl:"إغلاق صابونة AI",sabLbl:"فتح مساعد صابونة AI",langLbl:"Switch to English",printLbl:"طباعة التقرير",tabsLbl:"أقسام المشروع",typical:"مواصفات نموذجية للشريحة/الفئة — تحقق من موديلك الدقيق",compatKpi:"التوافق",warnOnly:"تحذير بلا أخطاء",
+thinking:"صابونة تفكر",unavail:"عذراً، خدمة صابونة العامة غير متاحة حالياً. أسئلة المشروع وتجميعتك أجيب عنها محلياً فوراً — جرّب الأسئلة المقترحة.",
+greet:"أهلاً! أنا صابونة AI. اسألني عن تجميعتك الحالية (عنق الزجاجة، التوافق، الطاقة، الرام، الكلفة) أو كيف تستخدم المشروع.",
+chips:["ما عنق زجاجة تجميعتي؟","هل تجميعتي متوافقة؟","كم تستهلك تجميعتي؟","كيف أستخدم المشروع؟","ماذا تعني درجة التوازن؟"]},
+en:{title:"PC Build & Bottleneck Studio",subtitle:"Build your PC part by part: real compatibility, bottleneck, estimated FPS, power and cost — all computed from your inputs, no invented prices.",credit:"Programmer Mortada / المبرمج مرتضى",print:"Print report",
+tabs:["Dashboard","Build","Compatibility","Methodology","Saved"],
+dashH:"Dashboard",dashHint:"Live indicators computed from your current build. FPS and bottleneck are a guidance estimate (±15%), not a lab measurement — methodology is declared in the Methodology tab.",
+chPower:"Power load breakdown (W)",chScore:"CPU vs GPU index (100 = reference)",chFps:"Estimated FPS across resolutions",
+buildH:"Build your PC",buildHint:"Pick parts and enter your own prices (empty by default — no invented prices). Every change updates the dashboard and compatibility instantly and is written to the event log.",
+compatH:"Compatibility check",compatHint:"Real checks on the chosen parts' specs: socket, RAM, case clearance, cooler, power, NVMe and monitor.",specH:"Current build specifications",
+methodH:"Methodology & formulas",methodHint:"Every number here is computed by the formulas below from your inputs and published part specs. Relative performance index is a declared methodology: 100 ≈ Ryzen 7 7800X3D (CPU) and RTX 4070 (GPU).",
+methodNote:"Honest note: FPS and bottleneck are a ±15% guidance estimate depending on game, settings and drivers; GPU lengths are approximate references and vary by board partner — verify your exact model before buying. PSU efficiencies are typical mid-load approximations.",
+savedH:"Saved builds & comparison",savedHint:"Stored only in your browser (localStorage). Compare them in the table below.",cmpH:"Comparison table",
+save:"Save build",export:"Export JSON",import:"Import JSON",reset:"Reset",
+foot:"A real project running entirely in your browser — your data never leaves your device (except a general question you send to Sabouna yourself).",
+sabName:"Sabouna AI",sabSub:"Ask me about your build or the project",send:"Send",sabPh:"Type your question…",
+kBalance:"Balance score",kFps:"Estimated FPS",kLoad:"Power load",kPsu:"PSU headroom",kErr:"Compatibility",kRam:"RAM bandwidth",kCost:"Total cost",kVerdict:"Verdict",
+est:"estimate ±15%",warnN:"warnings",errN:"errors",okAll:"All checks pass",
+presets:["Budget","Mid-range","High-end","Workstation"],logH:"Event log",
+price:"Price (enter your own)",loadBtn:"Load",delBtn:"Delete",emptySaved:"No saved builds yet — build one and press “Save build”.",
+savedMsg:"Build saved in your browser.",importOk:"Build imported successfully.",importBad:"Invalid file — nothing changed.",resetMsg:"Build reset to defaults.",capMsg:"You reached the 24 saved-build limit — delete one first; nothing was auto-deleted.",saveFail:"Could not save in the browser (storage full or private mode) — build not saved.",delFail:"Could not delete from browser storage — the build is still there.",importBig:"File too large (256KB limit) — nothing changed.",enterKwh:"Enter a kWh price to compute electricity cost",overBudget:"Over budget",remaining:"remaining",closeLbl:"Close Sabouna AI",sabLbl:"Open Sabouna AI assistant",langLbl:"التبديل إلى العربية",printLbl:"Print report",tabsLbl:"Project sections",typical:"Typical chipset/class specs — verify your exact model",compatKpi:"Compatibility",warnOnly:"warning(s), no errors",
+thinking:"Sabouna is thinking",unavail:"Sorry, Sabouna's general service is currently unavailable. Project and build questions are answered locally right away — try the suggested questions.",
+greet:"Hi! I'm Sabouna AI. Ask me about your current build (bottleneck, compatibility, power, RAM, cost) or how to use this project.",
+chips:["What's my build's bottleneck?","Is my build compatible?","How much power does it use?","How do I use this project?","What does the balance score mean?"]}};
+const t=k=>T[lang][k];
+const QUAL_L={ar:{low:"منخفضة",med:"متوسطة",high:"عالية",ultra:"فائقة Ultra"},en:{low:"Low",med:"Medium",high:"High",ultra:"Ultra"}};
+const EFF_L={ar:{bronze:"برونزي Bronze",gold:"ذهبي Gold",platinum:"بلاتيني Platinum",titanium:"تيتانيوم Titanium"},
+ en:{bronze:"Bronze",gold:"Gold",platinum:"Platinum",titanium:"Titanium"}};
+const qualLabel=q=>QUAL_L[lang][q]||q, effLabel=e=>EFF_L[lang][e]||e;
+const ICONS={cpu:'<rect x="7" y="7" width="10" height="10" rx="2"/><path d="M10 7V3M14 7V3M10 21v-4M14 21v-4M7 10H3M7 14H3M21 10h-4M21 14h-4"/>',
+gpu:'<rect x="2" y="7" width="17" height="9" rx="2"/><circle cx="8" cy="11.5" r="2.6"/><path d="M19 10h3M5 16v3M11 16v3"/>',
+board:'<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 7h4v4H7zM15 7v10M7 15h5"/>',
+ram:'<rect x="2" y="8" width="20" height="7" rx="1.5"/><path d="M6 15v3M10 15v3M14 15v3M18 15v3M6 11h.01M10 11h.01M14 11h.01M18 11h.01"/>',
+case:'<rect x="6" y="2" width="12" height="20" rx="2"/><circle cx="12" cy="7" r="1.6"/><path d="M9 21v-6h6v6"/>',
+cooler:'<circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l3 3M16 16l3 3M19 5l-3 3M8 16l-3 3"/>',
+nvme:'<rect x="2" y="9" width="20" height="6" rx="1.5"/><path d="M6 12h6M16 12h2"/>',
+psu:'<path d="M13 2L4 14h6l-1 8 9-12h-6z"/>',
+mon:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M9 20h6M12 16v4"/>',
+set:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/>',
+dash:'<path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/>',check:'<path d="M4 12.5l5 5L20 6.5"/>',
+money:'<rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="3"/>',
+gauge:'<path d="M4 15a8 8 0 1 1 16 0"/><path d="M12 15l4-5"/><path d="M3 19h18"/>'};
+const icon=n=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(ICONS[n]||"")+"</svg>";
+
+/* ===== State ===== */
+const DEFAULTS={cpu:"7800x3d",gpu:"4070s",board:"b650",ramType:"DDR5",ramCap:32,ramSticks:2,ramMts:6000,ramCl:30,
+case:"airflow",cooler:"dual",nvme:"g4-2",psuW:750,psuEff:"gold",res:"1440",hz:165,diag:27,quality:"high",fans:4,
+budget:0,currency:"USD",hours:4,kwh:0,pCpu:"",pGpu:"",pBoard:"",pRam:"",pCase:"",pCooler:"",pNvme:"",pPsu:"",pMonitor:""};
+let state={...DEFAULTS};
+const PRESETS=[
+{cpu:"5600",gpu:"4060",board:"b550",ramType:"DDR4",ramCap:16,ramSticks:2,ramMts:3200,ramCl:16,case:"mid",cooler:"tower120",nvme:"g3-1",psuW:550,psuEff:"bronze",res:"1080",hz:144,diag:24,quality:"high",fans:3},
+{cpu:"7600",gpu:"4070",board:"b650",ramType:"DDR5",ramCap:32,ramSticks:2,ramMts:6000,ramCl:30,case:"airflow",cooler:"dual",nvme:"g4-2",psuW:750,psuEff:"gold",res:"1440",hz:165,diag:27,quality:"high",fans:4},
+{cpu:"9800x3d",gpu:"4080s",board:"x870",ramType:"DDR5",ramCap:32,ramSticks:2,ramMts:6400,ramCl:32,case:"full",cooler:"aio360",nvme:"g5-2",psuW:1000,psuEff:"platinum",res:"4k",hz:144,diag:32,quality:"ultra",fans:6},
+{cpu:"7950x",gpu:"4070tis",board:"x670e",ramType:"DDR5",ramCap:64,ramSticks:4,ramMts:5600,ramCl:36,case:"full",cooler:"aio360",nvme:"g5-4",psuW:1000,psuEff:"platinum",res:"1440",hz:144,diag:32,quality:"high",fans:6}];
+/* Allowlist sanitizer for imported / saved state: known enums only, clamped numbers, extra keys ignored */
+const NUM_RANGES={ramCap:[4,256],ramSticks:[1,8],ramMts:[800,9000],ramCl:[5,80],psuW:[0,3000],hz:[30,540],
+ diag:[10,65],fans:[0,20],budget:[0,1e9],hours:[0,24],kwh:[0,100000],
+ pCpu:[0,1e9],pGpu:[0,1e9],pBoard:[0,1e9],pRam:[0,1e9],pCase:[0,1e9],pCooler:[0,1e9],pNvme:[0,1e9],pPsu:[0,1e9],pMonitor:[0,1e9]};
+function sanitizeState(input){
+ if(!input||typeof input!=="object"||Array.isArray(input))return null;
+ const out={...DEFAULTS};
+ const enumField=(key,list,alias)=>{let v=input[key];if(alias&&alias[v])v=alias[v];
+  if(typeof v==="string"&&list.some(x=>x.id===v))out[key]=v;};
+ enumField("cpu",CPUS);enumField("gpu",GPUS,{"4060ti":"4060ti8"});enumField("board",BOARDS);
+ enumField("case",CASES);enumField("cooler",COOLERS);enumField("nvme",NVMES);
+ if(input.ramType==="DDR4"||input.ramType==="DDR5")out.ramType=input.ramType;
+ if(Object.prototype.hasOwnProperty.call(RES,input.res))out.res=input.res;
+ if(Object.prototype.hasOwnProperty.call(QUAL,input.quality))out.quality=input.quality;
+ if(Object.prototype.hasOwnProperty.call(EFF,input.psuEff))out.psuEff=input.psuEff;
+ if(input.currency==="USD"||input.currency==="IQD")out.currency=input.currency;
+ for(const k of Object.keys(NUM_RANGES)){
+  if(!(k in input))continue;const v=input[k],isPrice=k[0]==="p";
+  if(v===""&&isPrice){out[k]="";continue;}
+  if(typeof v!=="number"&&typeof v!=="string")continue;
+  const n=parseFloat(v);if(Number.isNaN(n))continue;
+  out[k]=clamp(n,NUM_RANGES[k][0],NUM_RANGES[k][1]);
+  if(k==="ramSticks"||k==="fans")out[k]=Math.round(out[k]);}
+ return out;}
+let logItems=[],cur={r:null,checks:[]};
+function logEv(ar,en){const time=new Date().toLocaleTimeString(lang==="ar"?"ar-IQ":"en-GB",{hour12:false});
+ logItems.unshift({time,ar,en});logItems=logItems.slice(0,60);renderLog();}
+function renderLog(){const el=document.getElementById("log");if(!el)return;
+ el.innerHTML=logItems.map(x=>"<li><b>"+x.time+"</b> "+(lang==="ar"?x.ar:x.en)+"</li>").join("")||"<li>—</li>";}
+const fmt=(n,d=0)=>isFinite(n)?n.toLocaleString(lang==="ar"?"ar-IQ":"en-US",{maximumFractionDigits:d,minimumFractionDigits:d}):"0";
+const money=(n,cur,dec)=>{cur=cur||state.currency;if(dec===undefined)dec=cur==="USD"?2:0;return fmt(n,dec)+" "+(cur==="IQD"?(lang==="ar"?"د.ع":"IQD"):"$");};
+
+/* ===== Build fields ===== */
+const FIELDS=[
+{key:"cpu",icon:"cpu",ar:"المعالج CPU",en:"CPU",type:"sel",opts:()=>CPUS.map(c=>({v:c.id,l:c.name})),price:"pCpu",
+ spec:r=>r.cpu.socket+" · "+r.cpu.cores+"C/"+r.cpu.threads+"T · "+r.cpu.base+"–"+r.cpu.boost+" GHz · TDP "+r.cpu.tdp+"W · PPT/PL2 "+r.cpu.ppt+"W · "+(lang==="ar"?"مؤشر":"index")+" "+r.cpu.score},
+{key:"gpu",icon:"gpu",ar:"بطاقة الرسوم GPU",en:"GPU",type:"sel",opts:()=>GPUS.map(g=>({v:g.id,l:g.name})),price:"pGpu",
+ spec:r=>r.gpu.vram+"GB VRAM · TGP "+r.gpu.tgp+"W · ~"+r.gpu.len+"mm · "+(lang==="ar"?"مؤشر":"index")+" "+r.gpu.score},
+{key:"board",icon:"board",ar:"اللوحة الأم",en:"Motherboard",type:"sel",opts:()=>BOARDS.map(b=>({v:b.id,l:b.name+" ("+b.socket+")"})),price:"pBoard",
+ spec:r=>r.bd.socket+" · "+r.bd.ram+" · "+r.bd.ff+" · "+r.bd.slots+"×RAM · M.2 Gen"+r.bd.m2gen+" · "+t("typical")},
+{key:"ram",icon:"ram",ar:"الذاكرة RAM",en:"RAM",type:"ram",price:"pRam",
+ spec:r=>fmt(r.ramBW,1)+" GB/s · CAS "+fmt(r.casNs,1)+" ns · "+r.channels+(lang==="ar"?" قناة":" ch")},
+{key:"case",icon:"case",ar:"الكيس",en:"Case",type:"sel",opts:()=>CASES.map(c=>({v:c.id,l:c.name[lang]})),price:"pCase",
+ spec:r=>(lang==="ar"?"GPU حتى ":"GPU ≤ ")+r.cs.gpuMax+"mm · "+(lang==="ar"?"مبرد حتى ":"cooler ≤ ")+r.cs.coolerMax+"mm · "+r.cs.ffs.join("/")+" · "+t("typical")},
+{key:"cooler",icon:"cooler",ar:"مبرد المعالج",en:"CPU cooler",type:"sel",opts:()=>COOLERS.map(c=>({v:c.id,l:c.name[lang]})),price:"pCooler",
+ spec:r=>(lang==="ar"?"قدرة ":"capacity ")+r.cl.tdpCap+"W · "+r.cl.h+"mm · "+t("typical")},
+{key:"nvme",icon:"nvme",ar:"التخزين NVMe",en:"NVMe storage",type:"sel",opts:()=>NVMES.map(n=>({v:n.id,l:n.name})),price:"pNvme",
+ spec:r=>"Gen"+r.nv.gen+" · "+fmt(r.nv.cap)+"GB · "+(lang==="ar"?"قراءة حتى ":"read ≤ ")+fmt(r.nv.read)+" MB/s"},
+{key:"psu",icon:"psu",ar:"مزوّد الطاقة PSU",en:"Power supply (PSU)",type:"psu",price:"pPsu",
+ spec:r=>(lang==="ar"?"الموصى به ":"recommended ")+r.recPsu+"W · "+(lang==="ar"?"سحب الحائط ~":"wall draw ~")+fmt(r.wall)+"W"},
+{key:"mon",icon:"mon",ar:"الشاشة وإعدادات اللعب",en:"Monitor & game settings",type:"mon",price:"pMonitor",
+ spec:r=>fmt(r.ppi)+" PPI · "+(lang==="ar"?"زمن إطار من FPS التقديري ":"frame time from estimated FPS ")+fmt(r.frameMs,1)+"ms · ~"+fmt(r.vidGbps,1)+" Gbps"+(r.vidGbps>25.92?(lang==="ar"?" — يتجاوز DP 1.4 (25.92Gbps)، يحتاج DSC أو DP 2.1":" — exceeds DP 1.4 (25.92Gbps); needs DSC or DP 2.1"):"")},
+{key:"money",icon:"money",ar:"الميزانية والكهرباء",en:"Budget & electricity",type:"money",
+ spec:r=>(r.kwh>0?(lang==="ar"?"كهرباء سنوية ~":"electricity/yr ~")+money(r.elecYear):t("enterKwh"))+(r.budget>0?" · "+t("remaining")+" "+money(r.remain):"")}];
+function numIn(id,val,min,max,step){const intF=(id==="f_ramSticks"||id==="f_fans");
+ return '<input type="number" id="'+id+'" value="'+escHtml(val)+'" min="'+min+'" max="'+max+'" step="'+(step||1)+'" inputmode="'+(intF?"numeric":"decimal")+'">';}
+const FIELD_NAMES={cpu:{ar:"المعالج",en:"CPU"},gpu:{ar:"بطاقة الرسوم",en:"GPU"},board:{ar:"اللوحة الأم",en:"Motherboard"},
+ ramType:{ar:"نوع الرام",en:"RAM type"},ramCap:{ar:"سعة الرام GB",en:"RAM capacity GB"},ramSticks:{ar:"قطع الرام",en:"RAM sticks"},
+ ramMts:{ar:"سرعة الرام MT/s",en:"RAM speed MT/s"},ramCl:{ar:"زمن الرام CL",en:"RAM CL"},case:{ar:"الكيس",en:"Case"},
+ cooler:{ar:"المبرد",en:"Cooler"},nvme:{ar:"التخزين NVMe",en:"NVMe"},psuW:{ar:"واط PSU",en:"PSU wattage"},
+ psuEff:{ar:"كفاءة PSU",en:"PSU efficiency"},fans:{ar:"عدد المراوح",en:"Case fans"},res:{ar:"الدقة",en:"Resolution"},
+ quality:{ar:"جودة اللعب",en:"Game quality"},hz:{ar:"هرتز الشاشة",en:"Monitor Hz"},diag:{ar:"حجم الشاشة",en:"Monitor size"},
+ budget:{ar:"الميزانية",en:"Budget"},currency:{ar:"العملة",en:"Currency"},hours:{ar:"ساعات اللعب/يوم",en:"Gaming hrs/day"},
+ kwh:{ar:"سعر kWh",en:"Price per kWh"},pCpu:{ar:"سعر المعالج",en:"CPU price"},pGpu:{ar:"سعر البطاقة",en:"GPU price"},
+ pBoard:{ar:"سعر اللوحة",en:"Board price"},pRam:{ar:"سعر الرام",en:"RAM price"},pCase:{ar:"سعر الكيس",en:"Case price"},
+ pCooler:{ar:"سعر المبرد",en:"Cooler price"},pNvme:{ar:"سعر NVMe",en:"NVMe price"},pPsu:{ar:"سعر PSU",en:"PSU price"},
+ pMonitor:{ar:"سعر الشاشة",en:"Monitor price"}};
+function friendlyVal(k,v){if(v===""||v===undefined)return "—";
+ const lists={cpu:CPUS,gpu:GPUS,board:BOARDS,case:CASES,cooler:COOLERS,nvme:NVMES};
+ if(lists[k]){const o=byId(lists[k],v);return typeof o.name==="object"?o.name[lang]:o.name;}
+ if(k==="quality")return QUAL_L[lang][v]||v; if(k==="psuEff")return EFF_L[lang][v]||v;
+ if(k==="res")return (RES[v]||{}).label||v; return String(v);}
+function renderFields(){
+ const el=document.getElementById("fields");
+ const mini=(id,txt)=>'<label class="mini" for="'+id+'">'+txt+"</label>";
+ el.innerHTML=FIELDS.map(f=>{
+  let body="";
+  if(f.type==="sel")body='<select id="f_'+f.key+'">'+f.opts().map(o=>'<option value="'+escHtml(o.v)+'"'+(state[f.key]===o.v?" selected":"")+">"+escHtml(o.l)+"</option>").join("")+"</select>";
+  else if(f.type==="ram")body='<div class="row"><div>'+mini("f_ramType",lang==="ar"?"النوع":"Type")+'<select id="f_ramType"><option'+(state.ramType==="DDR4"?" selected":"")+'>DDR4</option><option'+(state.ramType==="DDR5"?" selected":"")+'>DDR5</option></select></div>'
+   +'<div>'+mini("f_ramCap",lang==="ar"?"السعة GB":"Capacity GB")+numIn("f_ramCap",state.ramCap,4,256)+'</div></div>'
+   +'<div class="row3"><div>'+mini("f_ramSticks",lang==="ar"?"القطع":"Sticks")+numIn("f_ramSticks",state.ramSticks,1,8)+'</div>'
+   +'<div>'+mini("f_ramMts","MT/s")+numIn("f_ramMts",state.ramMts,800,9000,100)+'</div>'
+   +'<div>'+mini("f_ramCl","CL")+numIn("f_ramCl",state.ramCl,5,80)+"</div></div>"
+   +'<div class="presets" style="margin:10px 0 0">'+[["DDR4",16,2,3200,16],["DDR5",32,2,6000,30],["DDR5",32,2,6400,32],["DDR5",64,4,5600,36]].map((p,i)=>'<button type="button" class="small" data-rampreset="'+i+'">'+p[0]+"-"+p[3]+" "+p[1]+"GB</button>").join("")+"</div>";
+  else if(f.type==="psu")body='<div class="row"><div>'+mini("f_psuW",lang==="ar"?"الواط":"Wattage")+numIn("f_psuW",state.psuW,0,3000,50)+'</div>'
+   +'<div>'+mini("f_psuEff",lang==="ar"?"الكفاءة":"Efficiency")+'<select id="f_psuEff">'+Object.keys(EFF).map(e=>'<option value="'+e+'"'+(state.psuEff===e?" selected":"")+">"+effLabel(e)+" (~"+Math.round(EFF[e]*100)+"%)</option>").join("")+"</select></div></div>"
+   +mini("f_fans",lang==="ar"?"عدد المراوح":"Case fans")+numIn("f_fans",state.fans,0,20);
+  else if(f.type==="mon")body='<div class="row"><div>'+mini("f_res",lang==="ar"?"الدقة":"Resolution")+'<select id="f_res">'+Object.keys(RES).map(k=>'<option value="'+k+'"'+(state.res===k?" selected":"")+">"+RES[k].label+"</option>").join("")+"</select></div>"
+   +'<div>'+mini("f_quality",lang==="ar"?"الجودة":"Quality")+'<select id="f_quality">'+Object.keys(QUAL).map(q=>'<option value="'+q+'"'+(state.quality===q?" selected":"")+">"+qualLabel(q)+"</option>").join("")+"</select></div></div>"
+   +'<div class="row"><div>'+mini("f_hz","Hz")+numIn("f_hz",state.hz,30,540)+'</div><div>'+mini("f_diag",lang==="ar"?"الحجم (بوصة)":"Size (inch)")+numIn("f_diag",state.diag,10,65,0.5)+"</div></div>";
+  else if(f.type==="money")body='<div class="row"><div>'+mini("f_budget",lang==="ar"?"الميزانية":"Budget")+numIn("f_budget",state.budget,0,1e9)+'</div>'
+   +'<div>'+mini("f_currency",lang==="ar"?"العملة":"Currency")+'<select id="f_currency"><option value="USD"'+(state.currency==="USD"?" selected":"")+'>USD $</option><option value="IQD"'+(state.currency==="IQD"?" selected":"")+">IQD "+(lang==="ar"?"د.ع":"")+"</option></select></div></div>"
+   +'<div class="row"><div>'+mini("f_hours",lang==="ar"?"ساعات لعب/يوم":"Gaming hrs/day")+numIn("f_hours",state.hours,0,24,0.5)+'</div>'
+   +'<div>'+mini("f_kwh",lang==="ar"?"سعر kWh":"Price per kWh")+numIn("f_kwh",state.kwh,0,100000,0.01)+"</div></div>";
+  const price=f.price?'<div class="price">'+mini("f_"+f.price,t("price"))+numIn("f_"+f.price,state[f.price],0,1e9)+"</div>":"";
+  const head=f.type==="sel"
+   ?'<label for="f_'+f.key+'">'+icon(f.icon)+(lang==="ar"?f.ar:f.en)+"</label>"
+   :'<span class="flabel" id="fl_'+f.key+'">'+icon(f.icon)+(lang==="ar"?f.ar:f.en)+"</span>";
+  const grp=f.type==="sel"?"":' role="group" aria-labelledby="fl_'+f.key+'"';
+  return '<div class="field"'+grp+">"+head+body+price+'<p class="spec" id="spec_'+f.key+'"></p></div>';
+ }).join("");
+ el.querySelectorAll("select,input").forEach(inp=>{
+  const k=inp.id.replace("f_","");
+  inp.addEventListener("input",()=>{ /* live update */
+   if(inp.type!=="number"){state[k]=inp.value;update();return;}
+   const isPrice=k[0]==="p";
+   if(inp.value===""){ /* empty: keep last valid value, flag visually (prices may legitimately be empty) */
+     if(isPrice){state[k]="";inp.classList.remove("invalid");update();}
+     else inp.classList.add("invalid");return;}
+   const n=parseFloat(inp.value),lo=parseFloat(inp.min)||0,hi=parseFloat(inp.max)||1e9;
+   if(Number.isNaN(n)||n<lo||n>hi){inp.classList.add("invalid");return;}
+   inp.classList.remove("invalid");
+   state[k]=(k==="ramSticks"||k==="fans")?Math.round(n):n;update();});
+  inp.addEventListener("change",()=>{
+   let v=inp.value;
+   if(inp.type==="number"){
+     if(v===""){if(k[0]==="p"){state[k]="";}else{inp.value=state[k];}inp.classList.remove("invalid");}
+     else{v=clamp(v,parseFloat(inp.min)||0,parseFloat(inp.max)||1e9);
+       if(k==="ramSticks"||k==="fans")v=Math.round(v);
+       inp.value=v;inp.classList.remove("invalid");state[k]=v;}}
+   else state[k]=v;
+   const nm=FIELD_NAMES[k]||{ar:k,en:k};
+   logEv("تغيّر: "+nm.ar+" = "+friendlyVal(k,state[k]),"Changed: "+nm.en+" = "+friendlyVal(k,state[k]));
+   update();});});
+ el.querySelectorAll("[data-rampreset]").forEach(b=>b.addEventListener("click",()=>{
+   const p=[["DDR4",16,2,3200,16],["DDR5",32,2,6000,30],["DDR5",32,2,6400,32],["DDR5",64,4,5600,36]][+b.dataset.rampreset];
+   Object.assign(state,{ramType:p[0],ramCap:p[1],ramSticks:p[2],ramMts:p[3],ramCl:p[4]});
+   logEv("رام جاهز: "+p[0]+"-"+p[3],"RAM preset: "+p[0]+"-"+p[3]);renderFields();update();}));
+}
+/* ===== Dashboard ===== */
+let animFrom={},animStart=0;
+function animateNums(targets){animFrom={...animFrom};const from={};
+ Object.keys(targets).forEach(k=>from[k]=animFrom[k]??targets[k]);targets={...targets};Object.keys(targets).forEach(k=>{if(targets[k]===null||targets[k]===undefined)delete targets[k];});animStart=performance.now();
+ const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+ const step=now=>{const p=reduced?1:Math.min(1,(now-animStart)/550),e=1-Math.pow(1-p,3);
+  Object.keys(targets).forEach(k=>{const v=from[k]+(targets[k]-from[k])*e;animFrom[k]=v;
+   const el=document.getElementById("kv_"+k);if(el)el.textContent=(el.dataset.fmt==="1"?fmt(v,1):fmt(v))+(el.dataset.suffix||"");});
+  if(p<1)requestAnimationFrame(step);};
+ requestAnimationFrame(step);}
+function verdictText(r,errs,warns){
+ if(errs>0)return{cls:"bad",ar:"⚠ توجد "+errs+" أخطاء توافق — أصلحها قبل الشراء (تبويب التوافق).",en:"⚠ "+errs+" compatibility error(s) — fix them before buying (Compatibility tab)."};
+ let sideAr,sideEn;
+ if(r.bnSide==="balanced"||r.bn<5){sideAr="تجميعة متوازنة";sideEn="Balanced build";}
+ else{const sev=r.bn<12?["خفيف","mild"]:r.bn<25?["متوسط","moderate"]:["كبير","severe"];
+  sideAr=(r.bnSide==="cpu"?"المعالج يحدّ البطاقة":"البطاقة أضعف من قدرة المعالج")+" (عنق "+sev[0]+")";
+  sideEn=(r.bnSide==="cpu"?"CPU limits the GPU":"GPU is below CPU capability")+" ("+sev[1]+" bottleneck)";}
+ const bnTxt=(r.bnSide==="balanced"||r.bn<5)?"":(lang==="ar"?" — عنق زجاجة تقديري ":" — estimated bottleneck ")+fmt(r.bn)+"%";
+ return{cls:warns>0?"warn":"",ar:"✓ "+sideAr+bnTxt+" · ~"+fmt(r.fps)+" FPS ("+t("est")+")"+(warns>0?" · "+warns+" "+t("warnN"):""),
+        en:"✓ "+sideEn+bnTxt+" · ~"+fmt(r.fps)+" FPS ("+t("est")+")"+(warns>0?" · "+warns+" "+t("warnN"):"")};}
+function renderDash(r,cks){
+ const errs=cks.filter(c=>c.st==="err").length,warns=cks.filter(c=>c.st==="warn").length;
+ const kpis=[
+ {k:"balance",icon:"gauge",lb:t("kBalance"),dt:(r.bnSide==="balanced"||r.bn<5?(lang==="ar"?"متوازنة":"balanced"):(lang==="ar"?"عنق: ":"bottleneck: ")+(r.bnSide==="cpu"?"CPU":"GPU")+" ~"+fmt(r.bn)+"%"),cls:r.bn>25?"bad":r.bn>12?"warn":""},
+ {k:"fps",icon:"mon",lb:t("kFps"),dt:fmt(r.fpsLo)+"–"+fmt(r.fpsHi)+" · "+r.res.label+" · "+t("est")},
+ {k:"load",icon:"psu",lb:t("kLoad")+" (W)",dt:(lang==="ar"?"موصى PSU ":"rec. PSU ")+r.recPsu+"W"},
+ {k:"head",icon:"check",lb:t("kPsu"),dt:r.psuEntered?(lang==="ar"?"تحميل ":"load ")+fmt(r.psuLoad)+(lang==="ar"?"٪ من ":"% of ")+fmt(r.psuW)+"W":(lang==="ar"?"أدخل واط PSU":"enter PSU wattage"),cls:r.psuEntered&&r.psuW<r.load?"bad":r.psuEntered&&r.psuW<r.recPsu?"warn":"",suffix:"%",raw:r.psuEntered?undefined:"—"},
+ {k:"errs",icon:"board",lb:t("kErr"),dt:errs>0?errs+" "+t("errN")+(warns>0?" · "+warns+" "+t("warnN"):""):warns>0?warns+" "+t("warnOnly"):t("okAll"),cls:errs>0?"bad":warns>0?"warn":""},
+ {k:"ram",icon:"ram",lb:t("kRam")+" GB/s",dt:"CAS "+fmt(r.casNs,1)+" ns · "+state.ramType+"-"+fmt(r.mts),fmt1:true},
+ {k:"cost",icon:"money",lb:t("kCost"),cls:r.budget>0&&r.total>r.budget?"bad":"",
+  dt:r.total>0?((r.costPerFps>0?money(r.costPerFps)+"/FPS":"")+(r.budget>0?(r.costPerFps>0?" · ":"")+t("remaining")+" "+money(r.remain)+(r.total>r.budget?" — "+t("overBudget"):""):"")):(lang==="ar"?"أدخل أسعارك في البناء":"enter your prices in Build"),
+  raw:r.total>0?money(r.total):"—"}];
+ document.getElementById("kpis").innerHTML=kpis.map(x=>'<div class="kpi '+(x.cls||"")+'"><div class="lb">'+icon(x.icon)+x.lb+'</div><div class="vl" id="kv_'+x.k+'" data-fmt="'+(x.fmt1?"1":"0")+'" data-suffix="'+(x.suffix||"")+'">'+(x.raw!==undefined?x.raw:"0"+(x.suffix||""))+'</div><div class="dt">'+x.dt+"</div></div>").join("");
+ animateNums({balance:r.balance,fps:r.fps,load:r.load,head:r.headroom,errs:errs>0?errs:warns,ram:r.ramBW});
+ const v=verdictText(r,errs,warns),vel=document.getElementById("verdict");
+ vel.className="verdict "+v.cls;vel.textContent=lang==="ar"?v.ar:v.en;
+ FIELDS.forEach(f=>{const el=document.getElementById("spec_"+f.key);if(el)el.textContent=f.spec(r);});
+ drawCharts(r);}
+let printMode=false,chartPrev=null,chartAnim=null;
+function rr(x,px,py,w,h,r){r=Math.min(r,h/2,w/2);x.beginPath();
+ if(x.roundRect){x.roundRect(px,py,w,h,r);return;}
+ x.moveTo(px+r,py);x.arcTo(px+w,py,px+w,py+h,r);x.arcTo(px+w,py+h,px,py+h,r);
+ x.arcTo(px,py+h,px,py,r);x.arcTo(px,py,px+w,py,r);x.closePath();}
+function bar(ctx,x,y,w,h,frac,color,label,val){
+ ctx.fillStyle=printMode?"#e5e7eb":"rgba(255,255,255,.08)";rr(ctx,x,y,w,h,5);ctx.fill();
+ ctx.fillStyle=color;rr(ctx,x,y,Math.max(4,w*Math.min(1,Math.max(0,frac))),h,5);ctx.fill();
+ ctx.font="600 12.5px 'Segoe UI',Tahoma,sans-serif";ctx.textAlign="left";
+ ctx.fillStyle=printMode?"#333":"#a5b4dc";
+ let lb=label;while(lb.length>4&&ctx.measureText(lb).width>w-70)lb=lb.slice(0,-1);
+ ctx.fillText(lb,x,y-5);ctx.fillStyle=printMode?"#111":"#eef2ff";ctx.textAlign="right";ctx.fillText(val,x+w,y-5);}
+function chartData(r){return{power:[r.parts.cpu,r.parts.gpu,r.parts.board+r.parts.ram,r.parts.nvme+r.parts.fans+r.parts.misc],
+ score:[r.cpu.score,r.gpu.score,r.requiredCpu,r.gpuCeil],
+ fps:[r.fpsByRes["1080"],r.fpsByRes["1440"],r.fpsByRes["uw"],r.fpsByRes["4k"]]};}
+function drawCharts(r){
+ const target=chartData(r),from=chartPrev||target;
+ const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches||printMode;
+ if(chartAnim)cancelAnimationFrame(chartAnim);
+ const t0=performance.now(),dur=reduced?0:450;
+ const frame=now=>{const p=dur?Math.min(1,(now-t0)/dur):1,e=1-Math.pow(1-p,3);
+  const cur={};for(const k of Object.keys(target))cur[k]=target[k].map((v,i)=>from[k][i]+(v-from[k][i])*e);
+  paintCharts(r,cur);
+  if(p<1)chartAnim=requestAnimationFrame(frame);else chartPrev=target;};
+ chartAnim=requestAnimationFrame(frame);}
+function paintCharts(r,d){
+ const setup=id=>{const c=document.getElementById(id);
+  const w=Math.max(240,c.clientWidth||(c.parentElement.clientWidth-28)||320),h=190,dpr=window.devicePixelRatio||1;
+  c.width=Math.round(w*dpr);c.height=Math.round(h*dpr);c.style.height=h+"px";
+  const x=c.getContext("2d");x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,w,h);return[c,x,w,h];};
+ let[c,x,W,H]=setup("chPower");
+ const pl=[lang==="ar"?"معالج (PPT)":"CPU (PPT)",lang==="ar"?"بطاقة":"GPU",lang==="ar"?"لوحة+رام":"Board+RAM",lang==="ar"?"تخزين+مراوح+أخرى":"Storage+fans+misc"];
+ const pc=["#0d9488","#e11d63","#6d5cff","#d97706"],pm=Math.max(...d.power,60);
+ d.power.forEach((v,i)=>bar(x,6,30+i*42,W-12,17,v/pm,pc[i],pl[i],fmt(v)+"W"));
+ c.setAttribute("aria-label",(lang==="ar"?"رسم الحمل: ":"Power chart: ")+pl.map((l,i)=>l+" "+fmt(d.power[i])+"W").join(", "));
+ [c,x,W,H]=setup("chScore");
+ const sl=["CPU "+r.cpu.name,"GPU "+r.gpu.name,lang==="ar"?"معالج مطلوب لهذه الدقة/الجودة":"CPU required (res/quality)",
+   lang==="ar"?"سقف GPU المتوازن":"Balanced GPU ceiling"];
+ const sc=["#0d9488","#e11d63","#d97706","#38bdf8"],sm=Math.max(...d.score,100)*1.1;
+ d.score.forEach((v,i)=>bar(x,6,30+i*40,W-12,17,v/sm,sc[i],sl[i],fmt(v)));
+ c.setAttribute("aria-label",(lang==="ar"?"رسم المؤشرات: ":"Index chart: ")+sl.map((l,i)=>l+" "+fmt(d.score[i])).join(", ")+
+  (lang==="ar"?". عنق تقديري ":" . Estimated bottleneck ")+(r.bnSide==="balanced"?(lang==="ar"?"متوازنة":"balanced"):r.bnSide.toUpperCase()+" ~"+fmt(r.bn)+"%"));
+ [c,x,W,H]=setup("chFps");
+ const fl=["1080p","1440p","3440 UW","4K"],fc=["#0d9488","#6d5cff","#38bdf8","#e11d63"];
+ const fm=Math.max(...d.fps,r.hz,60)*1.1;
+ d.fps.forEach((v,i)=>bar(x,6,30+i*40,W-12,17,v/fm,fc[i],fl[i],fmt(v)+" FPS"));
+ x.strokeStyle=printMode?"#b45309":"#ffb84d";x.setLineDash([6,5]);x.lineWidth=2;
+ const hx=6+(W-12)*Math.min(1,r.hz/fm);
+ x.beginPath();x.moveTo(hx,14);x.lineTo(hx,H-8);x.stroke();x.setLineDash([]);
+ x.fillStyle=printMode?"#b45309":"#ffb84d";x.font="600 12px 'Segoe UI',Tahoma,sans-serif";x.textAlign="left";
+ x.fillText(r.hz+"Hz",Math.min(hx+5,W-52),13);
+ c.setAttribute("aria-label",(lang==="ar"?"رسم FPS التقديري: ":"Estimated FPS chart: ")+fl.map((l,i)=>l+" "+fmt(d.fps[i])).join(", ")+", "+r.hz+"Hz");}
+let resizeT=null;
+addEventListener("resize",()=>{clearTimeout(resizeT);resizeT=setTimeout(()=>{if(cur.r)drawCharts(cur.r);},150);});
+addEventListener("orientationchange",()=>setTimeout(()=>{if(cur.r)drawCharts(cur.r);},250));
+addEventListener("beforeprint",()=>{printMode=true;chartPrev=null;if(cur.r)paintCharts(cur.r,chartData(cur.r));});
+addEventListener("afterprint",()=>{printMode=false;chartPrev=null;if(cur.r)drawCharts(cur.r);});
+function renderChecks(cks){document.getElementById("checks").innerHTML=cks.map(c=>
+ '<div class="chk '+c.st+'"><span class="ic">'+(c.st==="ok"?"✓":c.st==="warn"?"!":"✕")+"</span><div><b>"+c.title+"</b><p>"+c.desc+"</p></div></div>").join("");}
+function renderSpecs(r){const rows=[
+ [lang==="ar"?"المعالج":"CPU",r.cpu.name+" · "+r.cpu.socket+" · "+r.cpu.cores+"C/"+r.cpu.threads+"T · "+r.cpu.base+"–"+r.cpu.boost+"GHz · TDP "+r.cpu.tdp+"W · PPT/PL2 "+r.cpu.ppt+"W"],
+ [lang==="ar"?"البطاقة":"GPU",r.gpu.name+" · "+r.gpu.vram+"GB · TGP "+r.gpu.tgp+"W · ~"+r.gpu.len+"mm"],
+ [lang==="ar"?"اللوحة":"Board",r.bd.name+" · "+r.bd.socket+" · "+r.bd.ram+" · "+r.bd.ff+" · M.2 Gen"+r.bd.m2gen],
+ ["RAM",state.ramType+" "+clamp(state.ramCap,4,256)+"GB ("+r.sticks+"×) "+fmt(r.mts)+"MT/s CL"+fmt(r.cas)+" · "+fmt(r.ramBW,1)+"GB/s · "+fmt(r.casNs,1)+"ns"],
+ [lang==="ar"?"الكيس/المبرد":"Case/cooler",r.cs.name[lang]+" · "+r.cl.name[lang]+" ("+r.cl.tdpCap+"W)"],
+ ["NVMe",r.nv.name+" · "+(lang==="ar"?"قراءة حتى ≤ ":"read ≤ ")+fmt(r.nv.read)+" MB/s"],
+ ["PSU",(r.psuEntered?fmt(r.psuW)+"W":(lang==="ar"?"غير مُدخل":"not entered"))+" "+effLabel(state.psuEff)+" · "+(lang==="ar"?"حمل ":"load ")+fmt(r.load)+"W · "+(lang==="ar"?"موصى ":"rec. ")+r.recPsu+"W"],
+ [lang==="ar"?"الشاشة":"Monitor",r.res.label+" · "+fmt(r.hz)+"Hz · "+fmt(r.diag,1)+'″ · '+fmt(r.ppi)+" PPI · "+qualLabel(state.quality)+" · "+(lang==="ar"?"زمن إطار من FPS التقديري ":"frame time from estimated FPS ")+fmt(r.frameMs,1)+"ms · ~"+fmt(r.vidGbps,1)+" Gbps"+(r.vidGbps>25.92?(lang==="ar"?" — يتجاوز DP 1.4 (25.92Gbps)، يحتاج DSC أو DP 2.1":" — exceeds DP 1.4 (25.92Gbps); needs DSC or DP 2.1"):"")],
+ [lang==="ar"?"تنبيه مواصفات":"Spec note",t("typical")+" ("+(lang==="ar"?"اللوحات والكيسات والمبردات":"boards, cases, coolers")+")"]];
+ document.getElementById("specTable").innerHTML="<caption>"+(lang==="ar"?"مواصفات التجميعة الحالية":"Current build specifications")+"</caption><tr><th scope=\"col\">"+(lang==="ar"?"القطعة":"Part")+"</th><th scope=\"col\">"+(lang==="ar"?"المواصفات":"Specifications")+"</th></tr>"+
+ rows.map(x=>"<tr><th scope=\"row\">"+x[0]+"</th><td>"+x[1]+"</td></tr>").join("");}
+function update(){const r=calc(state),cks=checks(state,r);cur={r,checks:cks};
+ renderDash(r,cks);renderChecks(cks);renderSpecs(r);renderSaved();}
+
+/* ===== Saved builds ===== */
+const LS="pcStudioBuilds";
+const loadSaved=()=>{try{const v=JSON.parse(localStorage.getItem(LS));
+  if(!Array.isArray(v))return[];
+  return v.filter(b=>b&&typeof b==="object"&&typeof b.name==="string"&&b.state&&typeof b.state==="object"&&!Array.isArray(b.state))
+   .map(b=>({name:b.name.slice(0,160),state:sanitizeState(b.state)||{...DEFAULTS}})).slice(0,24);
+ }catch(e){return[];}};
+function renderSaved(){const list=loadSaved(),el=document.getElementById("savedList");
+ if(!list.length){el.innerHTML='<p class="hint">'+t("emptySaved")+"</p>";
+  document.getElementById("cmpTable").innerHTML="";return;}
+ el.innerHTML=list.map((b,i)=>{const r=calc(b.state),cks=checks(b.state,r);
+  const errs=cks.filter(c=>c.st==="err").length,warns=cks.filter(c=>c.st==="warn").length;
+  return '<div class="card"><b>'+escHtml(b.name)+"</b><p>"+r.cpu.name+" + "+r.gpu.name+"<br>"+
+   (lang==="ar"?"توازن ":"balance ")+fmt(r.balance)+" · ~"+fmt(r.fps)+" FPS · "+fmt(r.load)+"W · "+
+   (errs?errs+" "+t("errN"):warns?warns+" "+t("warnOnly"):t("okAll"))+(r.total>0?" · "+money(r.total,b.state.currency):"")+'</p><div class="actions" style="margin:0">'
+   +'<button type="button" class="small" data-load="'+i+'" aria-label="'+escHtml(t("loadBtn")+": "+b.name)+'">'+t("loadBtn")+'</button>'
+   +'<button type="button" class="small" data-del="'+i+'" aria-label="'+escHtml(t("delBtn")+": "+b.name)+'">'+t("delBtn")+"</button></div></div>";}).join("");
+ el.querySelectorAll("[data-load]").forEach(b=>b.onclick=()=>{state=sanitizeState(list[+b.dataset.load].state)||{...DEFAULTS};
+   renderFields();update();logEv("حُمّلت تجميعة محفوظة","Loaded a saved build");switchTab("dash");});
+ el.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{const l=loadSaved();l.splice(+b.dataset.del,1);
+   try{localStorage.setItem(LS,JSON.stringify(l));renderSaved();logEv("حُذفت تجميعة محفوظة","Deleted a saved build");}
+   catch(e){msgKey("delFail");logEv("فشل حذف تجميعة محفوظة","Failed to delete a saved build");}});
+ const head="<caption>"+t("cmpH")+"</caption><tr><th scope=\"col\">"+(lang==="ar"?"التجميعة":"Build")+"</th><th scope=\"col\">CPU/GPU</th><th scope=\"col\">"+t("kBalance")+"</th><th scope=\"col\">FPS</th><th scope=\"col\">W</th><th scope=\"col\">PSU ("+(lang==="ar"?"الفعلي / الموصى":"actual / recommended")+")</th><th scope=\"col\">RAM GB/s</th><th scope=\"col\">"+t("kCost")+"</th></tr>";
+ document.getElementById("cmpTable").innerHTML=head+list.map(b=>{const r=calc(b.state);
+  return "<tr><th scope=\"row\">"+escHtml(b.name)+"</th><td>"+r.cpu.name+" / "+r.gpu.name+"</td><td>"+fmt(r.balance)+"</td><td>~"+fmt(r.fps)+"</td><td>"+fmt(r.load)+"</td><td>"+(r.psuEntered?fmt(r.psuW)+"W":"—")+" / "+r.recPsu+"W</td><td>"+fmt(r.ramBW,1)+"</td><td>"+(r.total>0?money(r.total,b.state.currency):"—")+"</td></tr>";}).join("");}
+/* ===== Methodology ===== */
+function renderMethod(){
+ const en=
+`RAM bandwidth (GB/s) = MT/s x 8 x channels / 1000   [channels = min(sticks, 2); 3 sticks = Flex Mode]
+CAS latency (ns)     = CL x 2000 / MT/s
+Load (W) = CPU PPT/PL2 (real power limit, not TDP) + GPU TGP + board 50 + RAM 3/stick + NVMe 8 + fans 3/each + misc 15
+Recommended PSU (W)  = ceil(load x 1.4 / 50) x 50    [PSU under 100W = not entered]
+Wall draw (W)        = load / efficiency   [Bronze .85 / Gold .90 / Platinum .92 / Titanium .94, approx.]
+Electricity / year   = wall/1000 x hours/day x 365 x price-per-kWh   [kWh price 0 = not entered]
+Required CPU index   = GPU index x resFactor x qualityCpuFactor
+  resFactor [1080p .80 / 1440p .62 / 3440UW .55 / 4K .42]
+  qualityCpuFactor [Low 1.15 / Medium 1.05 / High 1.00 / Ultra 0.90] (lower quality = more CPU demand)
+Bottleneck % (CPU)   = (required - cpuIndex) / required x 100        (if cpuIndex < required)
+Bottleneck % (GPU)   = (ceil - gpuIndex) / ceil x 100,  ceil = cpuIndex x (1/resFactor) x 0.72
+  Bottleneck under 5% counts as balanced; balance score = 100 - bottleneck %
+Est. FPS = fps1440 x (1440pPixels / resPixels)^0.85 x qualityMult   [Low 1.55 / Med 1.28 / High 1.0 / Ultra .74]
+  capped by CPU fpsCap (x1.15 Low / x1.05 Medium / x1.0 High+Ultra); shown as ±15% range,
+  and the range top never exceeds CPU cap x 1.15
+Total cost      = sum of the prices you entered (empty = 0; no invented prices)
+Remaining       = budget - total cost        Cost per FPS = total cost / estimated FPS
+PPI = sqrt(w^2 + h^2) / diagonal-inches      Frame time (ms) = 1000 / estimated FPS
+Video bandwidth ~ Gbps = pixels x Hz x 24 x 1.2 / 1e9 (approx.; over 25.92 = beyond DP 1.4, needs DSC/DP 2.1)
+VRAM guidance: 8GB enough at 1080p; warn at 1440p/UW if <=8GB; warn at 4K if <12GB
+Index reference: CPU 100 = Ryzen 7 7800X3D, GPU 100 = RTX 4070 (declared, approximate)`;
+ const ar=
+`عرض نطاق الرام (GB/s) = MT/s × 8 × القنوات ÷ 1000   [القنوات = الأصغر بين القطع و2؛ 3 قطع = Flex Mode]
+زمن CAS (ns)           = CL × 2000 ÷ MT/s
+الحمل (W) = حد طاقة المعالج PPT/PL2 الحقيقي (لا TDP) + TGP البطاقة + لوحة 50 + رام 3/قطعة + NVMe 8 + مراوح 3/واحدة + أخرى 15
+PSU الموصى به (W)      = تقريب لأعلى (الحمل × 1.4 ÷ 50) × 50   [PSU أقل من 100W = غير مُدخل]
+سحب الحائط (W)         = الحمل ÷ الكفاءة   [برونزي .85 / ذهبي .90 / بلاتيني .92 / تيتانيوم .94، تقريبي]
+الكهرباء سنوياً        = سحب الحائط÷1000 × ساعات/يوم × 365 × سعر kWh   [سعر kWh صفر = غير مُدخل]
+مؤشر المعالج المطلوب   = مؤشر البطاقة × عامل الدقة × عامل جودة المعالج
+  عامل الدقة [1080p ‏.80 / ‏1440p ‏.62 / ‏3440UW ‏.55 / ‏4K ‏.42]
+  عامل الجودة [منخفضة 1.15 / متوسطة 1.05 / عالية 1.00 / فائقة 0.90] (جودة أقل = طلب معالج أعلى)
+عنق الزجاجة ٪ (معالج)  = (المطلوب − مؤشر المعالج) ÷ المطلوب × 100   (إن كان المؤشر أقل من المطلوب)
+عنق الزجاجة ٪ (بطاقة)  = (السقف − مؤشر البطاقة) ÷ السقف × 100،  السقف = مؤشر المعالج × (1÷عامل الدقة) × 0.72
+  عنق أقل من 5٪ يُعد متوازناً؛ درجة التوازن = 100 − عنق الزجاجة ٪
+FPS التقديري = fps1440 × (بكسلات 1440p ÷ بكسلات الدقة)^0.85 × مضاعف الجودة [منخفضة 1.55 / متوسطة 1.28 / عالية 1.0 / فائقة .74]
+  بسقف fpsCap المعالج (×1.15 منخفضة / ×1.05 متوسطة / ×1.0 عالية+فائقة)؛ يُعرض بنطاق ±15٪
+  ولا يتجاوز أعلى النطاق سقف المعالج × 1.15 أبداً
+مجموع الكلفة   = مجموع الأسعار التي أدخلتها (الفارغ = صفر؛ لا أسعار مخترعة)
+المتبقي        = الميزانية − مجموع الكلفة        كلفة كل FPS = مجموع الكلفة ÷ FPS التقديري
+PPI = جذر(العرض² + الارتفاع²) ÷ القطر بالبوصة      زمن الإطار (ms) = 1000 ÷ FPS التقديري
+عرض نطاق الفيديو ~ Gbps = البكسلات × Hz × 24 × 1.2 ÷ 1e9 (تقريبي؛ فوق 25.92 يتجاوز DP 1.4 ويحتاج DSC/DP 2.1)
+إرشاد VRAM: ‏8GB تكفي 1080p؛ تحذير عند 1440p/UW إن كانت ≤8GB؛ تحذير عند 4K إن كانت <12GB
+مرجع المؤشر: معالج 100 = Ryzen 7 7800X3D، بطاقة 100 = RTX 4070 (معلن، تقريبي)`;
+ document.getElementById("formulas").textContent=lang==="ar"?ar:en;
+ document.getElementById("formulas").style.direction=lang==="ar"?"rtl":"ltr";
+ document.getElementById("formulas").style.textAlign=lang==="ar"?"right":"left";}
+/* ===== Language / tabs / actions ===== */
+function applyLang(){document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+ document.querySelectorAll("[data-i18n]").forEach(el=>{const v=t(el.dataset.i18n);if(typeof v==="string")el.textContent=v;});
+ document.getElementById("langBtn").textContent=lang==="ar"?"English":"العربية";document.getElementById("langBtn").setAttribute("aria-label",t("langLbl"));document.getElementById("printBtn").setAttribute("aria-label",t("printLbl"));document.getElementById("tabs").setAttribute("aria-label",t("tabsLbl"));document.getElementById("sabBtn").setAttribute("aria-label",t("sabLbl"));document.getElementById("sabClose").setAttribute("aria-label",t("closeLbl"));document.getElementById("sabPanel").setAttribute("aria-label",t("sabName"));if(buildMsgKey)document.getElementById("buildMsg").textContent=t(buildMsgKey);
+ const tabIcons=["dash","cpu","check","gauge","board"];
+ document.querySelectorAll("#tabs button").forEach((b,i)=>b.innerHTML=icon(tabIcons[i])+t("tabs")[i]);
+ document.getElementById("dashH").innerHTML=icon("dash")+t("dashH");
+ document.getElementById("logH").innerHTML=icon("gauge")+t("logH");
+ document.getElementById("buildH").innerHTML=icon("cpu")+t("buildH");
+ document.getElementById("compatH").innerHTML=icon("check")+t("compatH");
+ document.getElementById("specH").innerHTML=icon("board")+t("specH");
+ document.getElementById("methodH").innerHTML=icon("gauge")+t("methodH");
+ document.getElementById("savedH").innerHTML=icon("board")+t("savedH");
+ document.getElementById("cmpH").innerHTML=icon("dash")+t("cmpH");
+ document.getElementById("presets").innerHTML=t("presets").map((p,i)=>'<button type="button" data-preset="'+i+'">'+icon(["money","cpu","gpu","board"][i])+" "+p+"</button>").join("");
+ document.querySelectorAll("[data-preset]").forEach(b=>b.onclick=()=>{const i=+b.dataset.preset;
+   state={...DEFAULTS,...PRESETS[i],currency:state.currency,budget:state.budget,hours:state.hours,kwh:state.kwh,pCpu:state.pCpu,pGpu:state.pGpu,pBoard:state.pBoard,pRam:state.pRam,pCase:state.pCase,pCooler:state.pCooler,pNvme:state.pNvme,pPsu:state.pPsu,pMonitor:state.pMonitor};
+   renderFields();update();logEv("طُبّقت تجميعة جاهزة: "+T.ar.presets[i],"Applied preset: "+T.en.presets[i]);});
+ document.getElementById("sabInput").placeholder=t("sabPh");
+ renderMethod();renderFields();renderLog();renderChips();update();}
+function switchTab(name,focus){
+ document.querySelectorAll("#tabs button").forEach(b=>{const on=b.dataset.tab===name;
+  b.classList.toggle("on",on);b.setAttribute("aria-selected",on?"true":"false");b.tabIndex=on?0:-1;
+  if(on&&focus)b.focus();});
+ ["dash","build","compat","method","saved"].forEach(n=>document.getElementById("sec-"+n).classList.toggle("hidden",n!==name));
+ if(name==="dash")update();}
+document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));
+document.getElementById("tabs").addEventListener("keydown",e=>{
+ const names=["dash","build","compat","method","saved"];
+ const curI=names.findIndex(n=>document.getElementById("tab-"+n).getAttribute("aria-selected")==="true");
+ const rtl=document.documentElement.dir==="rtl";let i=null;
+ if(e.key==="ArrowRight")i=(curI+(rtl?-1:1)+names.length)%names.length;
+ else if(e.key==="ArrowLeft")i=(curI+(rtl?1:-1)+names.length)%names.length;
+ else if(e.key==="Home")i=0;else if(e.key==="End")i=names.length-1;
+ if(i!==null){e.preventDefault();switchTab(names[i],true);}});
+document.getElementById("langBtn").onclick=()=>{lang=lang==="ar"?"en":"ar";applyLang();
+ logEv("بُدّلت اللغة إلى العربية","Language switched to English");};
+document.getElementById("printBtn").onclick=()=>window.print();
+let buildMsgKey=null;const msgKey=k=>{buildMsgKey=k;document.getElementById("buildMsg").textContent=k?t(k):"";};
+document.getElementById("saveBtn").onclick=()=>{const r=cur.r;
+ const list=loadSaved();
+ if(list.length>=24){msgKey("capMsg");logEv("بلغ سقف التجميعات المحفوظة (24)","Saved-build limit reached (24)");return;}
+ const name=r.cpu.name+" + "+r.gpu.name+" · "+new Date().toLocaleDateString(lang==="ar"?"ar-IQ":"en-GB");
+ list.unshift({name,state:{...state}});
+ try{localStorage.setItem(LS,JSON.stringify(list));}
+ catch(e){msgKey("saveFail");logEv("فشل حفظ التجميعة في المتصفح","Failed to save build in browser");return;}
+ renderSaved();msgKey("savedMsg");logEv("حُفظت التجميعة الحالية","Saved current build");};
+document.getElementById("exportBtn").onclick=()=>{
+ const blob=new Blob([JSON.stringify({app:"pc-build-bottleneck-studio",by:"Programmer Mortada",state},null,2)],{type:"application/json"});
+ const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="pc-build.json";a.click();
+ setTimeout(()=>URL.revokeObjectURL(a.href),2000);logEv("صُدّرت التجميعة JSON","Exported build as JSON");};
+document.getElementById("importBtn").onclick=()=>document.getElementById("importFile").click();
+document.getElementById("importFile").addEventListener("change",e=>{const f=e.target.files[0];e.target.value="";if(!f)return;
+ const fail=key=>{msgKey(key);logEv("فشل استيراد ملف تجميعة","Build file import failed");};
+ if(f.size>256*1024){fail("importBig");return;}
+ f.text().then(txt=>{try{const j=JSON.parse(txt);
+   const raw=(j&&typeof j==="object"&&j.state&&typeof j.state==="object")?j.state:j;
+   const clean=sanitizeState(raw);if(!clean)throw new Error("bad");
+   state=clean;renderFields();update();msgKey("importOk");
+   logEv("استُوردت تجميعة من ملف","Imported a build from file");
+  }catch(err){fail("importBad");}}).catch(()=>fail("importBad"));});
+document.getElementById("resetBtn").onclick=()=>{state={...DEFAULTS};renderFields();update();msgKey("resetMsg");
+ logEv("أُعيد التعيين","Reset to defaults");};
+
+/* ===== Sabouna AI ===== */
+const sabPanel=document.getElementById("sabPanel"),sabMsgs=document.getElementById("sabMsgs"),
+ sabBtn=document.getElementById("sabBtn"),sabSendBtn=document.getElementById("sabSend"),sabInputEl=document.getElementById("sabInput");
+let serverHistory=[],sabGreeted=false,sabBusy=false; /* serverHistory: general Q&A only — local answers never leave the device */
+function bub(text,cls){const d=document.createElement("div");d.className="bub "+(cls||"ai");d.textContent=text;
+ sabMsgs.appendChild(d);sabMsgs.scrollTop=sabMsgs.scrollHeight;return d;}
+function renderChips(){document.getElementById("sabChips").innerHTML=t("chips").map(c=>'<button type="button">'+escHtml(c)+"</button>").join("");
+ document.querySelectorAll("#sabChips button").forEach(b=>b.onclick=()=>askSab(b.textContent));}
+function setSabOpen(open){
+ sabPanel.classList.toggle("open",open);
+ sabBtn.setAttribute("aria-expanded",open?"true":"false");
+ if(open){sabPanel.removeAttribute("inert");
+   if(!sabGreeted){sabGreeted=true;bub(t("greet"));}
+   sabInputEl.focus();}
+ else{sabPanel.setAttribute("inert","");sabBtn.focus();}}
+sabBtn.onclick=()=>setSabOpen(!sabPanel.classList.contains("open"));
+document.getElementById("sabClose").onclick=()=>setSabOpen(false);
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&sabPanel.classList.contains("open"))setSabOpen(false);});
+/* Eyes follow pointer / touch (cached pupils, rAF-throttled, reduced-motion aware) */
+const pupils=[...document.querySelectorAll(".pupil")];
+const reducedMotion=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
+let eyeRaf=null,eyeXY=null;
+function moveEyes(x,y){if(reducedMotion())return;eyeXY=[x,y];
+ if(eyeRaf)return;eyeRaf=requestAnimationFrame(()=>{eyeRaf=null;if(!eyeXY)return;
+  const[px,py]=eyeXY;pupils.forEach(p=>{
+   const eye=p.parentElement.getBoundingClientRect(),cx=eye.left+eye.width/2,cy=eye.top+eye.height/2;
+   const dx=px-cx,dy=py-cy,d=Math.hypot(dx,dy)||1,m=Math.min(3.2,d/40);
+   p.style.transform="translate("+(dx/d*m)+"px,"+(dy/d*m)+"px)";});});}
+addEventListener("pointermove",e=>moveEyes(e.clientX,e.clientY),{passive:true});
+addEventListener("pointerdown",e=>moveEyes(e.clientX,e.clientY),{passive:true});
+addEventListener("touchstart",e=>{if(e.touches[0])moveEyes(e.touches[0].clientX,e.touches[0].clientY);},{passive:true});
+addEventListener("touchmove",e=>{if(e.touches[0])moveEyes(e.touches[0].clientX,e.touches[0].clientY);},{passive:true});
+function localAnswer(q){const s=q.toLowerCase(),r=cur.r,cks=cur.checks,ar=lang==="ar";
+ const errs=cks.filter(c=>c.st==="err"),warns=cks.filter(c=>c.st==="warn");
+ const has=(...ws)=>ws.some(w=>s.includes(w)); /* Arabic / specific phrases */
+ const word=(...ws)=>ws.some(w=>new RegExp("\\b"+w+"\\b").test(s)); /* English whole words only */
+ const buildCtx=has("تجميعت","تجميعة","المشروع","الاستوديو")||word("build","project","studio","cpu","gpu","pc");
+ /* 1) Identity first (before any what-is/how branch) */
+ if(has("ما اسمك","من صانعك","من صنعك","من طوّرك","من طورك","من أنت","من انت","اسمك ايه")||
+    word("your name","who are you","who made you","who developed you","who created you")||s.trim()==="صابونة"||s.trim()==="sabouna")
+  return ar?"أنا صابونة AI، مساعد هذا المشروع، وصانعي ومطوّري هو المبرمج مرتضى. أجيب محلياً عن تجميعتك والمشروع من بياناتك الحية، والأسئلة العامة أرسلها لخدمة صابونة."
+   :"I'm Sabouna AI, this project's assistant, made and developed by Programmer Mortada. I answer build and project questions locally from your live data; general questions go to the Sabouna service.";
+ /* 2) Save / export / compare / print (before generic how) */
+ if(has("حفظ","احفظ","تصدير","استيراد","مقارنة","قارن","طباعة","اطبع")||word("save","export","import","compare","print"))
+  return ar?"زر «حفظ التجميعة» في تبويب البناء يحفظها في متصفحك، وتبويب «المحفوظة» يقارنها في جدول. «تصدير JSON» و«استيراد JSON» أيضاً في تبويب البناء، وزر الطباعة أعلى الصفحة يطبع تقريراً كاملاً."
+   :"“Save build” in the Build tab stores it in your browser; the Saved tab compares builds in a table. “Export JSON” and “Import JSON” are also in the Build tab, and the print button at the top prints a full report.";
+ /* 3) Bottleneck / balance */
+ if(has("عنق","توازن")||word("bottleneck","balance"))
+  return ar?("تجميعتك: "+r.cpu.name+" (مؤشر "+r.cpu.score+") مع "+r.gpu.name+" (مؤشر "+r.gpu.score+") عند "+r.res.label+" وجودة "+qualLabel(state.quality)+". درجة التوازن "+fmt(r.balance)+"/100، والعنق التقديري "+(r.bnSide==="balanced"?"لا يوجد — متوازنة (أقل من 5٪)":(r.bnSide==="cpu"?"من المعالج":"من البطاقة")+" بنحو "+fmt(r.bn)+"٪")+". هذا تقدير إرشادي ±15٪ بمنهجية معلنة في تبويب المنهجية، لا قياس مختبري. خفض الدقة أو الجودة يزيد عبء المعالج، ورفعهما ينقل العبء للبطاقة.")
+   :("Your build: "+r.cpu.name+" (index "+r.cpu.score+") with "+r.gpu.name+" (index "+r.gpu.score+") at "+r.res.label+", "+qualLabel(state.quality)+" quality. Balance score "+fmt(r.balance)+"/100; estimated bottleneck: "+(r.bnSide==="balanced"?"none — balanced (under 5%)":(r.bnSide==="cpu"?"CPU-side":"GPU-side")+" about "+fmt(r.bn)+"%")+". This is a ±15% guidance estimate with declared methodology (Methodology tab), not a lab measurement. Lower resolution/quality loads the CPU more; higher shifts load to the GPU.");
+ /* 4) Compatibility (error/fit need build context) */
+ if(has("متوافق","توافق","يركب")||word("compatible","compatibility")||
+    ((has("خطأ")||word("error","errors","fit","fits"))&&buildCtx))
+  return ar?(errs.length?("عندك "+errs.length+" أخطاء توافق: "+errs.map(c=>c.title+" — "+c.desc).join("؛ ")+(warns.length?". وتحذيرات: "+warns.map(c=>c.title).join("، "):"")+". التفاصيل في تبويب التوافق.")
+   :("تجميعتك متوافقة: لا أخطاء"+(warns.length?"، مع "+warns.length+" تحذير: "+warns.map(c=>c.title).join("، "):" ولا تحذيرات")+". الفحوصات تشمل المقبس والرام وخلوص الكيس والمبرد والطاقة وNVMe وVRAM وBIOS والشاشة."))
+   :(errs.length?("You have "+errs.length+" compatibility error(s): "+errs.map(c=>c.title+" — "+c.desc).join("; ")+(warns.length?". Warnings: "+warns.map(c=>c.title).join(", "):"")+". See the Compatibility tab.")
+   :("Your build is compatible: no errors"+(warns.length?", with "+warns.length+" warning(s): "+warns.map(c=>c.title).join(", "):" and no warnings")+". Checks cover socket, RAM, case clearance, cooler, power, NVMe, VRAM, BIOS and monitor."));
+ /* 5) Power */
+ if(has("تستهلك","يستهلك","استهلاك","واط","كهرباء")||word("psu","watt","watts","wattage","electricity")||
+    (has("طاقة")&&buildCtx)||(word("power")&&(buildCtx||word("use","uses","using","consume","consumes","draw","draws","much"))))
+  return ar?("الحمل التقديري "+fmt(r.load)+"W (معالج PPT "+fmt(r.parts.cpu)+"W + بطاقة "+fmt(r.parts.gpu)+"W + الباقي "+fmt(r.load-r.parts.cpu-r.parts.gpu)+"W). مزوّد الطاقة الموصى به "+r.recPsu+"W (هامش 40٪)، وسحب الحائط نحو "+fmt(r.wall)+"W بكفاءة "+effLabel(state.psuEff)+" التقريبية. "+(r.kwh>0?"كلفة الكهرباء السنوية بمدخلاتك: "+money(r.elecYear)+".":t("enterKwh")+"."))
+   :("Estimated load "+fmt(r.load)+"W (CPU PPT "+fmt(r.parts.cpu)+"W + GPU "+fmt(r.parts.gpu)+"W + rest "+fmt(r.load-r.parts.cpu-r.parts.gpu)+"W). Recommended PSU "+r.recPsu+"W (40% headroom); wall draw about "+fmt(r.wall)+"W at approximate "+effLabel(state.psuEff)+" efficiency. "+(r.kwh>0?"Yearly electricity at your inputs: "+money(r.elecYear)+".":t("enterKwh")+"."));
+ /* 6) RAM */
+ if(has("رام","قنوات الرام","قناة الرام")||word("ram","cas")||(word("memory")&&buildCtx))
+  return ar?("رامك "+state.ramType+"-"+fmt(r.mts)+" CL"+fmt(r.cas)+" بعدد "+r.sticks+" قطعة: عرض النطاق "+fmt(r.ramBW,1)+" GB/s وزمن CAS "+fmt(r.casNs,1)+" ns عبر "+r.channels+" قناة"+(r.sticks%2===1&&r.sticks>1?" (وضع Flex Mode)":"")+". الصيغة: MT/s×8×القنوات÷1000. قطعة واحدة تخفض عرض النطاق للنصف تقريباً.")
+   :("Your RAM "+state.ramType+"-"+fmt(r.mts)+" CL"+fmt(r.cas)+" × "+r.sticks+" sticks: bandwidth "+fmt(r.ramBW,1)+" GB/s, CAS latency "+fmt(r.casNs,1)+" ns over "+r.channels+" channel(s)"+(r.sticks%2===1&&r.sticks>1?" (Flex Mode)":"")+". Formula: MT/s×8×channels÷1000. A single stick roughly halves bandwidth.");
+ /* 7) FPS / performance (game alone is not enough) */
+ if(has("إطار","فريم")||word("fps","framerate")||(has("أداء","اداء")&&buildCtx)||(word("performance")&&buildCtx))
+  return ar?("FPS التقديري عند "+r.res.label+" وجودة "+qualLabel(state.quality)+": نحو "+fmt(r.fps)+" (نطاق "+fmt(r.fpsLo)+"–"+fmt(r.fpsHi)+"، تقدير ±15٪ لا قياس). عبر الدقات: 1080p نحو "+fmt(r.fpsByRes["1080"])+"، 1440p نحو "+fmt(r.fpsByRes["1440"])+"، UW نحو "+fmt(r.fpsByRes["uw"])+"، 4K نحو "+fmt(r.fpsByRes["4k"])+". شاشتك "+fmt(r.hz)+"Hz، استغلالها "+fmt(r.hzUse)+"٪.")
+   :("Estimated FPS at "+r.res.label+", "+qualLabel(state.quality)+" quality: about "+fmt(r.fps)+" (range "+fmt(r.fpsLo)+"–"+fmt(r.fpsHi)+", ±15% estimate, not a measurement). Across resolutions: 1080p ~"+fmt(r.fpsByRes["1080"])+", 1440p ~"+fmt(r.fpsByRes["1440"])+", UW ~"+fmt(r.fpsByRes["uw"])+", 4K ~"+fmt(r.fpsByRes["4k"])+". Your monitor is "+fmt(r.hz)+"Hz, utilisation "+fmt(r.hzUse)+"%.");
+ /* 8) Cost */
+ if(has("كلفة","تكلفة","ميزانية")||word("budget")||((has("سعر")||word("cost","price","total"))&&buildCtx))
+  return ar?(r.total>0?("مجموع أسعارك المدخلة "+money(r.total)+(r.budget>0?"، والمتبقي من ميزانيتك "+money(r.remain)+(r.total>r.budget?" — تجاوزت الميزانية":""):"")+(r.costPerFps>0?"، وكلفة كل FPS تقديري "+money(r.costPerFps):"")+". الأسعار من إدخالك أنت — المشروع لا يخترع أسعاراً.")
+   :"لم تدخل أسعاراً بعد. أدخل سعر كل قطعة في تبويب البناء وميزانيتك، وسأحسب المجموع والمتبقي وكلفة كل FPS. المشروع لا يخترع أسعاراً.")
+   :(r.total>0?("Your entered prices total "+money(r.total)+(r.budget>0?", remaining from budget "+money(r.remain)+(r.total>r.budget?" — over budget":""):"")+(r.costPerFps>0?", cost per estimated FPS "+money(r.costPerFps):"")+". Prices come from you — this project invents none.")
+   :"No prices entered yet. Enter each part's price and your budget in the Build tab and I'll compute the total, remaining and cost per FPS. This project invents no prices.");
+ /* 9) Monitor */
+ if(has("شاشتي","هرتز")||word("monitor","ppi","hz")||(has("شاشة")&&buildCtx))
+  return ar?("شاشتك "+r.res.label+" بحجم "+fmt(r.diag,1)+" بوصة: كثافة "+fmt(r.ppi)+" PPI، زمن إطار "+fmt(r.frameMs,1)+"ms من FPS التقديري، وعرض نطاق فيديو تقريبي "+fmt(r.vidGbps,1)+" Gbps"+(r.vidGbps>25.92?" — يتجاوز DP 1.4 ويحتاج DSC أو DP 2.1":"")+". الاستغلال "+fmt(r.hzUse)+"٪ من "+fmt(r.hz)+"Hz.")
+   :("Your monitor "+r.res.label+" at "+fmt(r.diag,1)+"″: "+fmt(r.ppi)+" PPI, frame time "+fmt(r.frameMs,1)+"ms from estimated FPS, approximate video bandwidth "+fmt(r.vidGbps,1)+" Gbps"+(r.vidGbps>25.92?" — exceeds DP 1.4; needs DSC or DP 2.1":"")+". Utilisation "+fmt(r.hzUse)+"% of "+fmt(r.hz)+"Hz.");
+ /* 10) How to use THIS project (generic how/what-is/use go to the server) */
+ if(has("كيف أستخدم المشروع","كيف استخدم المشروع","كيف أستخدم الاستوديو","كيف أستخدم الأداة","كيف أستخدم التطبيق",
+        "ما هذا المشروع","ما هو هذا المشروع","شرح المشروع","استخدام المشروع","كيف يعمل المشروع")||
+    word("how do i use this","how to use this","what is this project","what is this studio","use this project","use this studio","how does this project work","how does this studio work"))
+  return ar?"هذا استوديو تجميعة حاسوب من المبرمج مرتضى: ١) في «البناء» اختر القطع أو تجميعة جاهزة وأدخل أسعارك، ومنه أيضاً الحفظ والتصدير والاستيراد. ٢) «لوحة التحكم» تعرض التوازن وFPS التقديري والطاقة والكلفة لحظياً مع رسوم وسجل أحداث. ٣) «التوافق» يفحص المقبس والرام والخلوص والطاقة وBIOS. ٤) «المنهجية» تعلن كل الصيغ. ٥) «المحفوظة» تقارن التجميعات، وزر الطباعة أعلى الصفحة يطبع تقريراً كاملاً. FPS وعنق الزجاجة تقدير ±15٪ لا قياس."
+   :"This is a PC build studio by Programmer Mortada: 1) In Build, pick parts or a preset and enter your prices — save/export/import live there too. 2) The Dashboard shows balance, estimated FPS, power and cost live with charts and an event log. 3) Compatibility checks socket, RAM, clearance, power and BIOS. 4) Methodology declares every formula. 5) Saved compares builds, and the print button at the top prints a full report. FPS and bottleneck are a ±15% estimate, not a measurement.";
+ return null;}
+async function askSab(q){q=(q||"").trim();if(!q||sabBusy)return;bub(q,"me");
+ const local=localAnswer(q);
+ if(local){bub(local);return;} /* local Q&A never enters server history */
+ sabBusy=true;sabSendBtn.disabled=true;
+ const think=bub(t("thinking"),"ai think");
+ const ctrl=new AbortController();const timer=setTimeout(()=>ctrl.abort(),20000);
+ try{const res=await fetch("https://sabouna-ai-production.up.railway.app/api/assistant/chat",{
+   method:"POST",headers:{"Content-Type":"application/json"},signal:ctrl.signal,
+   body:JSON.stringify({message:q,project:"pc-build-bottleneck-studio",lang:lang,history:serverHistory.slice(-10)})});
+  const j=await res.json().catch(()=>({}));
+  think.remove();
+  if(res.ok&&j.reply){bub(j.reply);serverHistory.push({role:"user",content:q},{role:"assistant",content:j.reply});}
+  else bub(j.error||t("unavail"));
+ }catch(e){think.remove();bub(t("unavail"));}
+ finally{clearTimeout(timer);sabBusy=false;sabSendBtn.disabled=false;}}
+sabSendBtn.onclick=()=>{askSab(sabInputEl.value);sabInputEl.value="";};
+sabInputEl.addEventListener("keydown",e=>{if(e.key==="Enter"){askSab(e.target.value);e.target.value="";}});
+/* ===== Init ===== */
+applyLang();
+logEv("فُتح الاستوديو — تجميعة افتراضية متوازنة محمّلة","Studio opened — balanced default build loaded");
+if(typeof module!=="undefined"&&module.exports)module.exports={calc,checks,CPUS,GPUS,BOARDS,PRESETS,DEFAULTS,sanitizeState,clamp,localAnswer};
+</script>
+</body></html>
