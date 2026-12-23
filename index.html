@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>استوديو تجميعة الحاسوب وفحص عنق الزجاجة | PC Build & Bottleneck Studio — المبرمج مرتضى</title>
-<meta name="description" content="تجميعة حاسوب حقيقية: توافق، عنق زجاجة، FPS تقديري، طاقة وكلفة محسوبة من مدخلاتك. Real PC build compatibility, bottleneck, power and cost studio by Programmer Mortada.">
+<title>استوديو تجميعة الحاسوب وفحص عنق الزجاجة | PC Build & Bottleneck Studio — المطور مرتضى</title>
+<meta name="description" content="تجميعة حاسوب حقيقية: توافق، عنق زجاجة، FPS تقديري، طاقة وكلفة محسوبة من مدخلاتك. Real PC build compatibility, bottleneck, power and cost studio by Developer Mortada.">
 <style>
 :root{--bg:#060a18;--bg2:#0c1230;--card:rgba(255,255,255,.055);--card2:rgba(255,255,255,.095);--line:rgba(255,255,255,.14);--txt:#eef2ff;--mut:#a5b4dc;--acc:#38e1c6;--acc2:#7c6cff;--acc3:#ff5d8f;--warn:#ffb84d;--bad:#ff6b6b;--ok:#3ddc97;--r:18px;--sh:0 18px 44px rgba(0,0,0,.45)}
 *{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
@@ -361,7 +361,7 @@ function checks(s,r){const L=lang;const t=(ar,en)=>L==="ar"?ar:en;const out=[];
 /* ===== i18n ===== */
 let lang="ar";
 const T={
-ar:{title:"استوديو تجميعة الحاسوب وفحص عنق الزجاجة",subtitle:"ابنِ تجميعتك قطعة قطعة: توافق حقيقي، عنق زجاجة، FPS تقديري، طاقة وكلفة — كلها محسوبة من مدخلاتك، بلا أسعار مخترعة.",credit:"المبرمج مرتضى / Programmer Mortada",print:"طباعة التقرير",
+ar:{title:"استوديو تجميعة الحاسوب وفحص عنق الزجاجة",subtitle:"ابنِ تجميعتك قطعة قطعة: توافق حقيقي، عنق زجاجة، FPS تقديري، طاقة وكلفة — كلها محسوبة من مدخلاتك، بلا أسعار مخترعة.",credit:"المطور مرتضى / Developer Mortada",print:"طباعة التقرير",
 tabs:["لوحة التحكم","البناء","التوافق","المنهجية","المحفوظة"],
 dashH:"لوحة التحكم",dashHint:"مؤشرات حية محسوبة من تجميعتك الحالية. FPS وعنق الزجاجة تقدير إرشادي (±15٪) لا قياس مختبري — المنهجية معلنة في تبويب المنهجية.",
 chPower:"تفكيك الحمل الكهربائي (W)",chScore:"مؤشر المعالج مقابل البطاقة (100 = مرجع)",chFps:"FPS تقديري عبر الدقات",
@@ -381,7 +381,7 @@ savedMsg:"حُفظت التجميعة في متصفحك.",importOk:"استُور
 thinking:"صابونة تفكر",unavail:"عذراً، خدمة صابونة العامة غير متاحة حالياً. أسئلة المشروع وتجميعتك أجيب عنها محلياً فوراً — جرّب الأسئلة المقترحة.",
 greet:"أهلاً! أنا صابونة AI. اسألني عن تجميعتك الحالية (عنق الزجاجة، التوافق، الطاقة، الرام، الكلفة) أو كيف تستخدم المشروع.",
 chips:["ما عنق زجاجة تجميعتي؟","هل تجميعتي متوافقة؟","كم تستهلك تجميعتي؟","كيف أستخدم المشروع؟","ماذا تعني درجة التوازن؟"]},
-en:{title:"PC Build & Bottleneck Studio",subtitle:"Build your PC part by part: real compatibility, bottleneck, estimated FPS, power and cost — all computed from your inputs, no invented prices.",credit:"Programmer Mortada / المبرمج مرتضى",print:"Print report",
+en:{title:"PC Build & Bottleneck Studio",subtitle:"Build your PC part by part: real compatibility, bottleneck, estimated FPS, power and cost — all computed from your inputs, no invented prices.",credit:"Developer Mortada / المطور مرتضى",print:"Print report",
 tabs:["Dashboard","Build","Compatibility","Methodology","Saved"],
 dashH:"Dashboard",dashHint:"Live indicators computed from your current build. FPS and bottleneck are a guidance estimate (±15%), not a lab measurement — methodology is declared in the Methodology tab.",
 chPower:"Power load breakdown (W)",chScore:"CPU vs GPU index (100 = reference)",chFps:"Estimated FPS across resolutions",
@@ -794,7 +794,7 @@ document.getElementById("saveBtn").onclick=()=>{const r=cur.r;
  catch(e){msgKey("saveFail");logEv("فشل حفظ التجميعة في المتصفح","Failed to save build in browser");return;}
  renderSaved();msgKey("savedMsg");logEv("حُفظت التجميعة الحالية","Saved current build");};
 document.getElementById("exportBtn").onclick=()=>{
- const blob=new Blob([JSON.stringify({app:"pc-build-bottleneck-studio",by:"Programmer Mortada",state},null,2)],{type:"application/json"});
+ const blob=new Blob([JSON.stringify({app:"pc-build-bottleneck-studio",by:"Developer Mortada",state},null,2)],{type:"application/json"});
  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="pc-build.json";a.click();
  setTimeout(()=>URL.revokeObjectURL(a.href),2000);logEv("صُدّرت التجميعة JSON","Exported build as JSON");};
 document.getElementById("importBtn").onclick=()=>document.getElementById("importFile").click();
@@ -850,8 +850,8 @@ function localAnswer(q){const s=q.toLowerCase(),r=cur.r,cks=cur.checks,ar=lang==
  /* 1) Identity first (before any what-is/how branch) */
  if(has("ما اسمك","من صانعك","من صنعك","من طوّرك","من طورك","من أنت","من انت","اسمك ايه")||
     word("your name","who are you","who made you","who developed you","who created you")||s.trim()==="صابونة"||s.trim()==="sabouna")
-  return ar?"أنا صابونة AI، مساعد هذا المشروع، وصانعي ومطوّري هو المبرمج مرتضى. أجيب محلياً عن تجميعتك والمشروع من بياناتك الحية، والأسئلة العامة أرسلها لخدمة صابونة."
-   :"I'm Sabouna AI, this project's assistant, made and developed by Programmer Mortada. I answer build and project questions locally from your live data; general questions go to the Sabouna service.";
+  return ar?"أنا صابونة AI، مساعد هذا المشروع، وصانعي ومطوّري هو المطور مرتضى. أجيب محلياً عن تجميعتك والمشروع من بياناتك الحية، والأسئلة العامة أرسلها لخدمة صابونة."
+   :"I'm Sabouna AI, this project's assistant, made and developed by Developer Mortada. I answer build and project questions locally from your live data; general questions go to the Sabouna service.";
  /* 2) Save / export / compare / print (before generic how) */
  if(has("حفظ","احفظ","تصدير","استيراد","مقارنة","قارن","طباعة","اطبع")||word("save","export","import","compare","print"))
   return ar?"زر «حفظ التجميعة» في تبويب البناء يحفظها في متصفحك، وتبويب «المحفوظة» يقارنها في جدول. «تصدير JSON» و«استيراد JSON» أيضاً في تبويب البناء، وزر الطباعة أعلى الصفحة يطبع تقريراً كاملاً."
@@ -894,8 +894,8 @@ function localAnswer(q){const s=q.toLowerCase(),r=cur.r,cks=cur.checks,ar=lang==
  if(has("كيف أستخدم المشروع","كيف استخدم المشروع","كيف أستخدم الاستوديو","كيف أستخدم الأداة","كيف أستخدم التطبيق",
         "ما هذا المشروع","ما هو هذا المشروع","شرح المشروع","استخدام المشروع","كيف يعمل المشروع")||
     word("how do i use this","how to use this","what is this project","what is this studio","use this project","use this studio","how does this project work","how does this studio work"))
-  return ar?"هذا استوديو تجميعة حاسوب من المبرمج مرتضى: ١) في «البناء» اختر القطع أو تجميعة جاهزة وأدخل أسعارك، ومنه أيضاً الحفظ والتصدير والاستيراد. ٢) «لوحة التحكم» تعرض التوازن وFPS التقديري والطاقة والكلفة لحظياً مع رسوم وسجل أحداث. ٣) «التوافق» يفحص المقبس والرام والخلوص والطاقة وBIOS. ٤) «المنهجية» تعلن كل الصيغ. ٥) «المحفوظة» تقارن التجميعات، وزر الطباعة أعلى الصفحة يطبع تقريراً كاملاً. FPS وعنق الزجاجة تقدير ±15٪ لا قياس."
-   :"This is a PC build studio by Programmer Mortada: 1) In Build, pick parts or a preset and enter your prices — save/export/import live there too. 2) The Dashboard shows balance, estimated FPS, power and cost live with charts and an event log. 3) Compatibility checks socket, RAM, clearance, power and BIOS. 4) Methodology declares every formula. 5) Saved compares builds, and the print button at the top prints a full report. FPS and bottleneck are a ±15% estimate, not a measurement.";
+  return ar?"هذا استوديو تجميعة حاسوب من المطور مرتضى: ١) في «البناء» اختر القطع أو تجميعة جاهزة وأدخل أسعارك، ومنه أيضاً الحفظ والتصدير والاستيراد. ٢) «لوحة التحكم» تعرض التوازن وFPS التقديري والطاقة والكلفة لحظياً مع رسوم وسجل أحداث. ٣) «التوافق» يفحص المقبس والرام والخلوص والطاقة وBIOS. ٤) «المنهجية» تعلن كل الصيغ. ٥) «المحفوظة» تقارن التجميعات، وزر الطباعة أعلى الصفحة يطبع تقريراً كاملاً. FPS وعنق الزجاجة تقدير ±15٪ لا قياس."
+   :"This is a PC build studio by Developer Mortada: 1) In Build, pick parts or a preset and enter your prices — save/export/import live there too. 2) The Dashboard shows balance, estimated FPS, power and cost live with charts and an event log. 3) Compatibility checks socket, RAM, clearance, power and BIOS. 4) Methodology declares every formula. 5) Saved compares builds, and the print button at the top prints a full report. FPS and bottleneck are a ±15% estimate, not a measurement.";
  return null;}
 async function askSab(q){q=(q||"").trim();if(!q||sabBusy)return;bub(q,"me");
  const local=localAnswer(q);

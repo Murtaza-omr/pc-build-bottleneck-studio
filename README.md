@@ -1,6 +1,6 @@
 # استوديو تجميعة الحاسوب وفحص عنق الزجاجة | PC Build & Bottleneck Studio
 
-**المبرمج مرتضى / Programmer Mortada**
+**المطور مرتضى / Developer Mortada**
 
 رابط المعاينة / Preview: https://murtaza-omr.github.io/pc-build-bottleneck-studio/
 
@@ -41,4 +41,4 @@ FPS وعنق الزجاجة **تقدير إرشادي بنطاق ±15٪ لا ق�
 ## التقنية / Tech
 ملف `index.html` واحد مكتمل ذاتياً، بلا مكتبات خارجية. ثنائي اللغة عربي RTL / إنجليزي LTR، رسوم canvas متحركة، حفظ محلي localStorage، مساعد صابونة AI (إجابات محلية من بيانات التجميعة + أسئلة عامة عبر خدمة صابونة). Single self-contained `index.html`, no external libraries.
 
-**المبرمج مرتضى / Programmer Mortada**
+**المطور مرتضى / Developer Mortada**
